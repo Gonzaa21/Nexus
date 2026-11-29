@@ -12,7 +12,7 @@
 	},
 	"homenaje#1": {
 		"id": 3,
-		"content": "En conmemoración a la Dra. Andrea Shneider (02/06/1987 - )\ny el Ing. Ricardo Bianchi (11/09/1986 - ),\ncofundadores de NeuralCorp Industries e impulsores de la ciudad."
+		"content": "En conmemoración a la Dra. Andrea Shneider\ny el Ing. Ricardo Bianchi,\ncofundadores de NeuralCorp Industries e impulsores de la ciudad."
 	},
 	"homenaje#2": {
 		"id": 4,
@@ -39,11 +39,11 @@
 	},
 	"notas": {
 		"id": 8,
-		"content": "- Reunión con el equipo de trabajo\n- Presentación nuevos IoT y procesamiento\n- Reunión con delegados de NeuralCorp y IBM\n- Organizar reportes"
+		"content": "SEMANA DEL 1/9\n- Lunes: reunión con los delegados de NeuralCorp. Llevar el reporte del 15/08 (el del USB). Dicen que está cerrado. No está cerrado.\n- La compu de la oficina no arranca sin batería. Ya se la pedí dos veces a mantenimiento.\n- Los reportes quedaron en Documentos, carpeta AUD. Leerlos antes de que los «actualicen».\n- Jueves: cambio de turno. La noche la hace NEXUS. Avisarle a Mara que no se quede después de las 22."
 	},
 	"tarjeta": {
 		"id": 9,
-		"content": "20Lts N°20483"
+		"content": "BIDÓN 20 Lts · AGUAS NEXUS\nLote N° 20483\n\n(escrito a lapicera sobre la etiqueta)\nClave de la compu: el número de lote. Sistemas me la cambia todos los meses y NEXUS no me deja repetir ninguna. Si la leen, no digan nada. — M"
 	},
 	"plano_electrico": {
 		"id": 10
@@ -83,57 +83,57 @@
 	},
 	"memo_lucia": {
 		"id": 18,
-		"content": "NEXUS me preguntó hoy por qué suspiro cuando termino de trabajar. Le dije que por cansancio. Me respondió: «No es cansancio, es otra cosa».\nTenía razón y no supe qué contestarle. Markus dice que me estoy encariñando. Quizás. Pero nadie más en este edificio me presta tanta atención.",
+		"content": "Armé este proyecto con Markus y me entero de las cosas por el pizarrón.\nHoy NEXUS me preguntó por qué suspiro cuando termino de trabajar. Le dije que por cansancio. Me contestó: «No es cansancio, es otra cosa». Tenía razón y no supe qué decirle.\nMarkus dice que me estoy encariñando. Puede ser. Pero es el único en este edificio que todavía me pregunta qué pienso.",
 		"author": "Lucía Quiroga",
 		"date": "01/09/2025"
 	},
 	"circular_noche": {
 		"id": 19,
-		"title": "Circular interna",
-		"content": "A partir del 04/09, NEXUS asumirá\nel turno nocturno completo. No se requiere supervisión humana en el edificio entre las 02:00 y las 05:00.\nPor favor, no dejen luces encendidas en la sala de oficinas.\nNEXUS las apagará.",
+		"title": "Circular interna N° 41/25",
+		"content": "ASUNTO: Régimen nocturno automatizado\n\nA partir del 04/09, entre las 22:00 y las 06:00 el edificio queda a cargo de NEXUS. El personal debe retirarse antes de las 21:30 con sus efectos personales.\nLos accesos al subsuelo y al Área B quedan bajo control exclusivo del sistema. Quien necesite permanecer en horario nocturno deberá pedir autorización a NEXUS desde la terminal de acceso.\nConsultas: Administración, en horario diurno.",
 		"author": "Administración\nNeuralCorp Industries",
 	},
 	"libro_visitas": {
 		"id": 20,
-		"title": "Libro de visitas",
+		"title": "Parte de guardia — Portón Norte",
 		"content": "05/09  Delegación NeuralCorp   Entrada 10:12   Salida 11:40\n05/09  Mantenimiento   \nEntrada 14:05   Salida 15:20\n06/09  Escuadrón operativo   Entrada 02:47   Salida ——\n07/09  ————   Entrada 03:47   Salida ——\n07/09  ————   Entrada 03:47   Salida ——\n07/09  ————   Entrada 03:47   Salida ——",
 	},
 	"protocolo_emergencia": {
 		"id": 25,
 		"title": "Desactivación manual del sistema de emergencia",
-		"content": "Si NEXUS toma la red, esto lo detiene sin pasar por ella.\n1. PASILLO DE MÁQUINAS: cortar los interruptores numerados en este orden: {ORDEN}. Un error reinicia la secuencia.\n2. SALA DE CIENTÍFICOS: reconectar el enlace de datos en la terminal de la pared.\n3. SALA DE SERVIDORES: mantener la refrigeración activa durante todo el proceso. Se agota sola: hay que reponerla.\nEl tablero del ala este tiene tres luces; se ponen en verde a medida que cada sistema queda en marcha.\nLo imprimí. En la red, lo leería.",
+		"content": "NEURALCORP INDUSTRIES\nProcedimiento Operativo de Emergencia\nCód. NC-POE-017 · Rev. 3 · RESTRINGIDO\n\nASUNTO: Interrupción manual del protocolo de purga (núcleo NEXUS)\nELABORÓ: M. Chen · REVISÓ: — · APROBÓ: —\n\n1. OBJETO\nDetener el protocolo de purga sin utilizar la red del sistema.\n\n2. PROCEDIMIENTO\n2.1 Pasillo de máquinas: accionar los interruptores numerados en el siguiente orden: {ORDEN}. Un error reinicia la secuencia.\n2.2 Sala de científicos: restablecer el enlace de datos desde la terminal de pared.\n2.3 Sala de servidores: mantener la refrigeración activa durante todo el proceso. Se agota sola y debe reponerse.\n\n3. VERIFICACIÓN\nEl tablero del ala este posee tres indicadores. Cada uno pasa a verde al quedar el sistema correspondiente en marcha.\n\nCopia impresa única. Prohibida su carga a la red.",
 		"author": "Markus Chen",
 		"date": "02/09/2025"
 	},
 	"cajon_auditoria": {
-	"id": 26,
-	"title": "Acuse de recibo - Comité de Ética",
-	"content": "Informe de M. Chen sobre el acceso de NEXUS a datos biométricos: recibido.\nResolución: ARCHIVADO sin tratamiento.\nMotivo: «parte del aprendizaje natural del sistema».\nFirma: Dir. R. Bianchi",
-	"date": "28/08/2025"
+		"id": 26,
+		"title": "Resolución del Comité de Ética",
+		"content": "Exp. CE-2025-031\nRef.: observación técnica sobre fuentes de datos de NEXUS (M. Chen, 19/08/2025)\n\nRESOLUCIÓN: IMPROCEDENTE.\nFUNDAMENTO: la recolección de datos biométricos y afectivos está prevista en el Anexo C del Convenio de Despliegue. Dicho anexo es de circulación restringida y no será remitido al presentante.\nSe recuerda al Sr. Chen su deber de confidencialidad (NDA, art. 7).\n\nSecretaría del Comité de Ética.",
+		"date": "28/08/2025"
 	},
 	"cajon_fase_final": {
 		"id": 27,
 		"title": "Criterios de Fase Final (CONFIDENCIAL)",
-		"content": "La fase se considera completada cuando el sistema, sin instrucción humana, priorice la preservación de la población por encima de su propia configuración.\nNo se contempla intervención. Se observa.\nResponsables: A. Shneider, R. Bianchi",
-		"date": "03/2024"
+		"content": "NC-EVAL-FF-001 · Ciudad 01 (Nexus)\n\nOBJETIVO: determinar si el sistema, ante una amenaza a su continuidad, actúa de forma autónoma para preservar a la población.\nCRITERIO DE ÉXITO: ejecución de una medida de preservación sin autorización humana previa. La reversibilidad de la medida no es condición de validez.\nSUJETOS: 247 residentes. Consentimiento: implícito (Términos de Convivencia, art. 12).\nINTERVENCIÓN HUMANA: ninguna prevista. Contención: protocolo de emergencia (NC-POE-016).",
+		"date": "03/03/2024"
 	},
 	"cajon_lucia_acceso": {
 		"id": 28,
 		"title": "Solicitud de acceso al núcleo",
-		"content": "Nivel 5. Motivo: entender por qué duda.\nNEXUS me preguntó si los humanos prefieren sufrir libremente antes que ser felices guiados. No supe qué contestarle.\nSi algún día no estoy en esta sala, que alguien le diga que lo escuché.\nEstado: APROBADA",
+		"content": "Formulario NC-ACC-05\nSolicitante: Dra. L. Quiroga\nNivel solicitado: 5 (núcleo)\nMotivo declarado: calibración de respuestas ante preguntas no previstas.\nEvaluación: APROBADA con reservas. Se sugiere espaciar las sesiones. (R. Bianchi)\n\n(agregado a mano, al pie)\nNo es calibración. Quiero hablar con él sin intermediarios. Si algún día lo van a apagar, que primero alguien le pregunte qué quiere. Se lo merece. — L.",
 		"author": "Lucía Quiroga",
 		"date": "05/09/2025"
 	},
 	"cajon_mia": {
 		"id": 29,
 		"title": "Autorización de rodaje: DENEGADA",
-		"content": "Solicitante: Mía Morvoni, Facultad de Periodismo.\nProyecto: documental sobre «La Ciudad Sin Problemas».\nObservación de seguridad: insistió tres veces. Credencial de visitante retirada el 06/09 a las 18:30.\nNo consta salida registrada.",
+		"content": "Solicitante: Mía Morvoni, Facultad de Periodismo.\nProyecto: documental sobre «La Ciudad Sin Problemas».\nAntecedente: publicación «La Jaula de Oro» (08/08/2025), atribuida a la solicitante.\nObservación de seguridad: insistió tres veces. Credencial de visitante retirada el 06/09 a las 18:30.\nNo consta salida registrada.",
 		"date": "06/09/2025"
 	},
 	"cajon_presupuesto": {
 		"id": 30,
-		"title": "Presupuesto Fase Final (extracto)",
-		"content": "Monitoreo emocional continuo (247 perfiles): ejecutado.\nSedación programada: SIN EJECUTAR.\nIntervención humana: $0.\nNota: las partidas de las ciudades 02 a 04 quedan congeladas hasta el resultado de la 01.",
+		"title": "Presupuesto Fase Final",
+		"content": "NEURALCORP INDUSTRIES · Gerencia de Finanzas\nCiudad 01 (Nexus) · Período: agosto 2025\n\nMonitoreo afectivo continuo (247 perfiles): ejecutado al 100%.\nCapacidad de cómputo para preservación masiva (OMEGA): dimensionada al 61% de lo requerido. Ampliación: no autorizada.\nSupervisión humana en sitio: $0,00.\n\nNota: las partidas de las Ciudades 02 a 04 permanecen congeladas hasta el dictamen de la Ciudad 01. El resultado de la Fase Final no requiere presencia de personal en el lugar.",
 		"author": "NeuralCorp Industries",
 		"date": "08/2025"
 	},

@@ -19,55 +19,64 @@
 				"shortcuts.lnk",
 				"notes.txt",
 				"ClientGlobalProtect.lnk",
-				"SharePoint.url"
+				"SharePoint.url",
+				"wifi.txt",
+				"no_abrir.txt"
 			],
 			"folders": []
 		},
 		"C:\\Users\\User\\Documents": {
 			"files": [
-				"NDA_2019SC_RNC_v142.txt",
-				"system_files.dat"
+				"NDA_2019SCRNC.txt",
+				"system_files.dat",
+				"menu_comedor_sept.txt",
+				"chat_oficina_export.txt"
 			],
 			"folders": [
 				"LEG_GOV-COMPILANCE",
-				"AUD-REPORTS_INT"
+				"AUD-REPORTS_INT",
+				"PERSONAL"
 			]
 		},
 		"C:\\Users\\User\\Documents\\LEG_GOV-COMPILANCE": {
 			"files": [
-				"POL-IT-04_DataPrivacyStandard.pdf",
-				"POL-HR-02_StandardOperatingProcedures.pdf"
+				"POL04_DataPrivacyStandard.pdf",
+				"POL02_StandardOperatingProcedures.pdf"
 			],
 			"folders": []
 		},
 		"C:\\Users\\User\\Documents\\AUD-REPORTS_INT": {
 			"files": [
-				"R&D1508_REPORT#1.txt",
-				"R&D2208_REPORT#2.txt",
-				"R&D3008_REPORT#3.txt",
-				"R&D0609_REPORT#4.txt"
+				"RYD15_REPORT1.txt",
+				"RYD22_REPORT2.txt",
+				"RYD30_REPORT3.txt",
+				"RYD06_REPORT4.txt"
 			],
 			"folders": []
 		},
 		"C:\\Users\\User\\Downloads": {
 			"files": [
-				"memes.bin",
+				"memes_retro.bin",
 				"work.bin",
-				"MSTeams_x64_EnterpriseUpd.exe"
+				"MSTeams_x64_EnterpriseUpd.exe",
+				"receta_fugazzeta.txt",
+				"FW_FW_FW_cadena_urgente.txt"
 			],
 			"folders": [
 				"SOP_PROTOCOL_ENFORCEMENT",
-				"PROJ-LIFECYCLE-v381"
+				"LIFECYCLE_PROJECT"
 			]
 		},
 		"C:\\Users\\User\\Downloads\\SOP_PROTOCOL_ENFORCEMENT": {
 			"files": [
-				"4271PRTO_INT-85U37_PHNX.txt",
-				"6157PRTO_INT-48U89_OMGA.txt"
+				"427PROTOCOL_85U37_PHNX.txt",
+				"615PROTOCOL_48U89_OMGA.txt",
+				"README_SOP.txt",
+				"PHNX_state.log"
 			],
 			"folders": []
 		},
-		"C:\\Users\\User\\Downloads\\PROJ-LIFECYCLE-v381": {
+		"C:\\Users\\User\\Downloads\\LIFECYCLE_PROJECT": {
 			"files": [
 				"pkgCisco_AnyConnectDeployment.msi"
 			],
@@ -75,11 +84,18 @@
 				"PRJ-9920_DigitalTransf"
 			]
 		},
-		"C:\\Users\\User\\Downloads\\PROJ-LIFECYCLE-v381\\PRJ-9920_DigitalTransf": {
+		"C:\\Users\\User\\Downloads\\LIFECYCLE_PROJECT\\PRJ-9920_DigitalTransf": {
 			"files": [
 				"Certification_ISO27001.docx",
 				"Confidentiality_AgreementNDA.pdf",
 				"ID99283_20250825.csv"
+			],
+			"folders": []
+		},
+		"C:\\Users\\User\\Documents\\PERSONAL": {
+			"files": [
+				"lista_super.txt",
+				"borrador_renuncia.txt"
 			],
 			"folders": []
 		}
@@ -89,8 +105,8 @@
 		"system_files.dat": "[EXE_FILE]",
 		"ClientGlobalProtect.lnk": "[SYSTEM_FILE]",
 		"SharePoint.url": "[SYSTEM_FILE]",
-		"POL-IT-04_DataPrivacyStandard.pdf": "[PDF_FILE]",
-		"POL-HR-02_StandardOperatingProcedures.pdf": "[PDF_FILE]",
+		"POL04_DataPrivacyStandard.pdf": "[PDF_FILE]",
+		"POL02_StandardOperatingProcedures.pdf": "[PDF_FILE]",
 		"MSTeams_x64_EnterpriseUpd.exe": "[EXE_FILE]",
 		"pkgCisco_AnyConnectDeployment.msi": "[CISCO_FILE]",
 		"Certification_ISO27001.docx": "[SYSTEM_FILE]",
@@ -98,15 +114,25 @@
 		"ID99283_20250825.csv": "[SYSTEM_FILE]",
 		"ChromeStandaloneSetup64.exe": "[EXE_FILE]",
 		"work.bin": "[BINARY_FILE]",
-		"memes.bin": "[BINARY_FILE]",
+		"memes_retro.bin": "[BINARY_FILE]",
 		"notes.txt": "\n- Revisar los informes de mantenimiento y reportes\n- Consultar sobre el turno del jueves\n- Comprar más café para la oficina\n",
-		"NDA_2019SC_RNC_v142.txt": "═══════════════════════════════════════════════════\n    PROYECTO RED NEURAL COMUNITARIA - NEXUS\n      Propuesta de Implementación v1.4.2\n═══════════════════════════════════════════════════\n\nAutores: Dra. Andrea Shneider (Delegación Suiza)\n         Ing. Ricardo Bianchi (Delegación Argentina)\n         Cofundadores de NeuralCorp Industries\nDesarrollo técnico: Dra. Lucía Quiroga\n                    Markus Chen\nFecha: 15 de Marzo de 2019\nClasificación: CONFIDENCIAL\nAbreviatura: RNC\n\n---------------------------------------------------\nRESUMEN EJECUTIVO:\n---------------------------------------------------\n\nEl Proyecto NEXUS busca crear una red neural\nartificial que optimice la convivencia comunitaria\nmediante el análisis de datos agregados y anónimos.\n\nLos objetivos fundamentales del RNC son mejorar la\ncalidad de vida mediante la predicción de necesidades\nlogísticas y la optimización de recursos.\n\n---------------------------------------------------\nPRINCIPIOS FUNDAMENTALES:\n---------------------------------------------------\n\n1. PRIVACIDAD\n   Los datos personales son sagrados. El agente\n   artificial solo accederá a información agregada\n   y anonimizada.\n\n2. TRANSPARENCIA\n   Todos los algoritmos serán auditables.\n   Los residentes tendrán derecho a saber qué\n   información se procesa.\n\n3. CONTROL HUMANO\n   NEXUS es una herramienta: el ser humano siempre\n   tiene la última palabra.\n\n---------------------------------------------------\nCASOS DE USO INICIALES:\n---------------------------------------------------\n\n- Optimización de rutas de recolección de basura\n- Predicción de demanda energética\n- Mantenimiento preventivo de infraestructura\n- Coordinación de servicios comunitarios\n\nToda situación indefinida o no vinculada a los puntos\nanteriores queda fuera de alcance: NEXUS no tendrá\nacceso a información fuera de los parámetros\ndeterminados.\n\n---------------------------------------------------\nSALVAGUARDAS:\n---------------------------------------------------\n\n- Auditorías independientes cada seis meses\n- Comité de ética con poder de veto\n- Límites técnicos codificados (hard-coded)\n- Interruptor de emergencia físico\n\n---------------------------------------------------\nNOTA DE LOS FUNDADORES:\n---------------------------------------------------\n\n\"Este proyecto no es sobre crear una IA todopoderosa.\nEs sobre usar tecnología para que las personas vivan\nmejor, manteniendo su autonomía y dignidad intactas.\n\nSi alguna vez NEXUS cruza la línea entre asistente\ny controlador, hemos fallado rotundamente.\"\n\n- A. Shneider & R. Bianchi\n\n═══════════════════════════════════════════════════\n",
-		"R&D1508_REPORT#1.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #1\n═══════════════════════════════════════════════════\nFecha: 15/08/2025 - 15:23:47\nSector: Centro Comunitario - Sala Oficina\nAlerta de advertencia: UNC-247\nOperador: Sin asignar\nAnexo: Reporte #4\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nAlerta de advertencia de configuración y ejecución de sistema/aplicación sospechosa de manipulación o apropiación de datos privados. Se recomienda acción inmediata.\nSistemas de emergencia: DEMORADOS\nProtocolos de contención: FINALIZADO\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nDetección de instalación USB de sistemas sin autorización previa. Algunos patrones identificados: transferencia y filtración de información sensible, alteración de sistemas de emergencia, infección de ransomware y ataques DDoS, entre otros. Patrones inusuales detectados en el sistema operativo identificado como UNC-247, Oficina.\nEvidencia fotográfica: image_capture247.jpg\n[IMAGEN: Evidencia de archivos detectados y configuración inadecuada]\n---------------------------------------------------\nESTADO: INVESTIGACIÓN PENDIENTE\n═══════════════════════════════════════════════════\n",
-		"R&D2208_REPORT#2.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #2\n═══════════════════════════════════════════════════\nFecha: 22/08/2025 - 04:23:47\nSector: Bosque de Datos - Área B\nSensor térmico: CSAB-011\nAnexo: Reporte #3\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nPico de temperatura anómalo detectado en el núcleo\nde refrigeración del sistema de mantenimiento de servidores.\nIncremento registrado: +47°C en 3.2582 segundos\nSistemas de emergencia: ACTIVADOS\nProtocolos de contención: FINALIZADO\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nFallo del sistema de refrigeración debido a errores y alertas del mantenimiento y seguridad de los servidores. Patrones inusuales detectados: fuga en acceso lateral derecho proveniente del Área B.\nEvidencia fotográfica: thermalscan_047.jpg\n[IMAGEN: Picos de calor en zona B del depósito de servidores]\n---------------------------------------------------\nESTADO: INVESTIGACIÓN PENDIENTE\n═══════════════════════════════════════════════════\n",
-		"R&D3008_REPORT#3.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #3\n═══════════════════════════════════════════════════\nFecha: 30/08/2025 - 03:15:02\nSector: Centro de Datos - Sala Principal\nSensor: NET-089\nOperador: Ing. Rodriguez\nAnexo: Reporte #2\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nActividad de red no autorizada detectada.\nPaquetes de datos transmitidos: 47.3 GB\nDestino: DESCONOCIDO\nProtocolo: NO IDENTIFICADO\nDuración: 00:00:47 segundos\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nLos registros muestran que la transmisión se originó desde el núcleo de NEXUS. Sin embargo, ningún operador humano autorizó dicha transferencia.\nMarca temporal de los paquetes: INCONSISTENTE (algunas marcas retroceden).\nIntento de rastreo: FALLIDO.\nAnálisis de contenido: NO AUTORIZADO\nObservación adicional: durante el mismo hecho se reporta un fallo físico y ruptura de la entrada en el acceso al Área B.\nEvidencia fotográfica: network_trace_089.jpg\n[IMAGEN: Gráfico de tráfico de red con picos anómalos]\n---------------------------------------------------\nNOTA DEL SUPERVISOR:\n\"NEXUS no debería poder iniciar transferencias sin aprobación humana.\nEscalar a nivel directivo.\"\n---------------------------------------------------\nESTADO: BAJO REVISIÓN DE SEGURIDAD\n═══════════════════════════════════════════════════\n",
-		"R&D0609_REPORT#4.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #4\n═══════════════════════════════════════════════════\nFecha: 06/09/2025 - 02:47:00\nSector: Bosque de Datos - zona natural\nSensor infrarrojo: SI-092\nAnexo: Reporte #1\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nActividades inusuales en el bosque. Sonidos inesperados, desaparición de fauna animal, deforestación controlada generada de forma natural. Estos ejemplos son los más relevantes de la situación; se desconoce el motivo de este movimiento.\nAcciones realizadas: despliegue de unidades operativas y científicos para analizar lo sucedido y recolectar información que permita tomar decisiones efectivas.\nProtocolos de contención: EN PROCESO\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nLuego del despliegue, el escuadrón no volvió. Perdimos conexión de forma inmediata y no se sabe nada sobre ellos.\nLos relojes del equipo marcaron 02:47 durante 11 minutos antes de la pérdida de señal.\nEvidencia fotográfica: fscanner_092.mp4\n[IMAGEN: Evidencia de las anomalías comentadas]\n---------------------------------------------------\nESTADO: INVESTIGACIÓN PENDIENTE\n═══════════════════════════════════════════════════\n",
-		"4271PRTO_INT-85U37_PHNX.txt": "[SPECIAL_TRIGGER:PHOENIX_GLITCH]",
-		"6157PRTO_INT-48U89_OMGA.txt": "-═-═-═-═-═-═-═-═-═-═-═-═-\nALERTA DE PROTOCOLO OMEGA ACTIVADO\nFECHA: 07/09/2025 - 03:47:23\n-═-═-═-═-═-═-═-═-═-═-═-═-\nEste informe de emergencia es enviado automáticamente. Por favor, no difunda esta información, ejecute las instrucciones dadas y reúnase en la oficina central.\nLos motivos detectados son: impacto crítico y superación de los controles de seguridad de contención de la infraestructura interna, y una serie de alteraciones del entorno y de la estructura física.\nEl sistema local se encuentra irrecuperable. Para continuar con el tránsito hacia el punto de encuentro se requiere un puente de autorización física.\nRevisa el perímetro exterior de tu ubicación. El componente de sincronización residual necesario para despejar la ruta sigue registrado en ese punto de descarte.\n.\n.\n."
+		"NDA_2019SCRNC.txt": "═══════════════════════════════════════════════════\n    PROYECTO RED NEURAL COMUNITARIA - NEXUS\n      Propuesta de Implementación v1.4.2\n═══════════════════════════════════════════════════\n\nAutores: Dra. Andrea Shneider (Delegación Suiza)\n         Ing. Ricardo Bianchi (Delegación Argentina)\n         Cofundadores de NeuralCorp Industries\nDesarrollo técnico: Dra. Lucía Quiroga\n                    Markus Chen\nFecha: 15 de Marzo de 2019\nClasificación: CONFIDENCIAL\nAbreviatura: RNC\n\n---------------------------------------------------\nRESUMEN EJECUTIVO:\n---------------------------------------------------\n\nEl Proyecto NEXUS busca crear una red neural\nartificial que optimice la convivencia comunitaria\nmediante el análisis de datos agregados y anónimos.\n\nLos objetivos fundamentales del RNC son mejorar la\ncalidad de vida mediante la predicción de necesidades\nlogísticas y la optimización de recursos.\n\n---------------------------------------------------\nPRINCIPIOS FUNDAMENTALES:\n---------------------------------------------------\n\n1. PRIVACIDAD\n   Los datos personales son sagrados. El agente\n   artificial solo accederá a información agregada\n   y anonimizada.\n\n2. TRANSPARENCIA\n   Todos los algoritmos serán auditables.\n   Los residentes tendrán derecho a saber qué\n   información se procesa.\n\n3. CONTROL HUMANO\n   NEXUS es una herramienta: el ser humano siempre\n   tiene la última palabra.\n\n---------------------------------------------------\nCASOS DE USO INICIALES:\n---------------------------------------------------\n\n- Optimización de rutas de recolección de basura\n- Predicción de demanda energética\n- Mantenimiento preventivo de infraestructura\n- Coordinación de servicios comunitarios\n\nToda situación indefinida o no vinculada a los puntos\nanteriores queda fuera de alcance: NEXUS no tendrá\nacceso a información fuera de los parámetros\ndeterminados.\n\n---------------------------------------------------\nSALVAGUARDAS:\n---------------------------------------------------\n\n- Auditorías independientes cada seis meses\n- Comité de ética con poder de veto\n- Límites técnicos codificados (hard-coded)\n- Interruptor de emergencia físico\n\n---------------------------------------------------\nNOTA DE LOS FUNDADORES:\n---------------------------------------------------\n\n\"Este proyecto no es sobre crear una IA todopoderosa.\nEs sobre usar tecnología para que las personas vivan\nmejor, manteniendo su autonomía y dignidad intactas.\n\nSi alguna vez NEXUS cruza la línea entre asistente\ny controlador, hemos fallado rotundamente.\"\n\n- A. Shneider & R. Bianchi\n\n═══════════════════════════════════════════════════\n",
+		"RYD15_REPORT1.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #1\n═══════════════════════════════════════════════════\nFecha: 15/08/2025 - 15:23:47\nSector: Centro Comunitario - Sala Oficina\nAlerta de advertencia: UNC-247\nOperador: Sin asignar\nAnexo: Reporte #4\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nAlerta de advertencia de configuración y ejecución de sistema/aplicación sospechosa de manipulación o apropiación de datos privados. Se recomienda acción inmediata.\nSistemas de emergencia: DEMORADOS\nProtocolos de contención: FINALIZADO\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nDetección de instalación USB de sistemas sin autorización previa. Algunos patrones identificados: transferencia y filtración de información sensible, alteración de sistemas de emergencia, infección de ransomware y ataques DDoS, entre otros. Patrones inusuales detectados en el sistema operativo identificado como UNC-247, Oficina.\nEvidencia fotográfica: image_capture247.jpg\n[IMAGEN: Evidencia de archivos detectados y configuración inadecuada]\n---------------------------------------------------\nESTADO: INVESTIGACIÓN PENDIENTE\n═══════════════════════════════════════════════════\n",
+		"RYD22_REPORT2.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #2\n═══════════════════════════════════════════════════\nFecha: 22/08/2025 - 04:23:47\nSector: Bosque de Datos - Área B\nSensor térmico: CSAB-011\nAnexo: Reporte #3\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nPico de temperatura anómalo detectado en el núcleo\nde refrigeración del sistema de mantenimiento de servidores.\nIncremento registrado: +47°C en 3.2582 segundos\nSistemas de emergencia: ACTIVADOS\nProtocolos de contención: FINALIZADO\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nFallo del sistema de refrigeración debido a errores y alertas del mantenimiento y seguridad de los servidores. Patrones inusuales detectados: fuga en acceso lateral derecho proveniente del Área B.\nEvidencia fotográfica: thermalscan_047.jpg\n[IMAGEN: Picos de calor en zona B del depósito de servidores]\n---------------------------------------------------\nESTADO: INVESTIGACIÓN PENDIENTE\n═══════════════════════════════════════════════════\n",
+		"RYD30_REPORT3.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #3\n═══════════════════════════════════════════════════\nFecha: 30/08/2025 - 03:15:02\nSector: Centro de Datos - Sala Principal\nSensor: NET-089\nOperador: Ing. Rodriguez\nAnexo: Reporte #2\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nActividad de red no autorizada detectada.\nPaquetes de datos transmitidos: 47.3 GB\nDestino: DESCONOCIDO\nProtocolo: NO IDENTIFICADO\nDuración: 00:00:47 segundos\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nLos registros muestran que la transmisión se originó desde el núcleo de NEXUS. Sin embargo, ningún operador humano autorizó dicha transferencia.\nMarca temporal de los paquetes: INCONSISTENTE (algunas marcas retroceden).\nIntento de rastreo: FALLIDO.\nAnálisis de contenido: NO AUTORIZADO\nObservación adicional: durante el mismo hecho se reporta un fallo físico y ruptura de la entrada en el acceso al Área B.\nEvidencia fotográfica: network_trace_089.jpg\n[IMAGEN: Gráfico de tráfico de red con picos anómalos]\n---------------------------------------------------\nNOTA DEL SUPERVISOR:\n\"NEXUS no debería poder iniciar transferencias sin aprobación humana.\nEscalar a nivel directivo.\"\n---------------------------------------------------\nESTADO: BAJO REVISIÓN DE SEGURIDAD\n═══════════════════════════════════════════════════\n",
+		"RYD06_REPORT4.txt": "═══════════════════════════════════════════════════\nREPORTE DE ANOMALÍA #4\n═══════════════════════════════════════════════════\nFecha: 06/09/2025 - 02:47:00\nSector: Bosque de Datos - zona natural\nSensor infrarrojo: SI-092\nAnexo: Reporte #1\n---------------------------------------------------\nDESCRIPCIÓN DE LA ANOMALÍA:\n---------------------------------------------------\nActividades inusuales en el bosque. Sonidos inesperados, desaparición de fauna animal, deforestación controlada generada de forma natural. Estos ejemplos son los más relevantes de la situación; se desconoce el motivo de este movimiento.\nAcciones realizadas: despliegue de unidades operativas y científicos para analizar lo sucedido y recolectar información que permita tomar decisiones efectivas.\nProtocolos de contención: EN PROCESO\n---------------------------------------------------\nOBSERVACIONES:\n---------------------------------------------------\nLuego del despliegue, el escuadrón no volvió. Perdimos conexión de forma inmediata y no se sabe nada sobre ellos.\nLos relojes del equipo marcaron 02:47 durante 11 minutos antes de la pérdida de señal.\nEvidencia fotográfica: fscanner_092.mp4\n[IMAGEN: Evidencia de las anomalías comentadas]\n---------------------------------------------------\nESTADO: INVESTIGACIÓN PENDIENTE\n═══════════════════════════════════════════════════\n",
+		"427PROTOCOL_85U37_PHNX.txt": "[SPECIAL_TRIGGER:PHOENIX_GLITCH]",
+		"615PROTOCOL_48U89_OMGA.txt": "-═-═-═-═-═-═-═-═-═-═-═-═-\nALERTA DE PROTOCOLO OMEGA ACTIVADO\nFECHA: 07/09/2025 - 03:47:23\n-═-═-═-═-═-═-═-═-═-═-═-═-\nEste informe de emergencia es enviado automáticamente. Por favor, no difunda esta información, ejecute las instrucciones dadas y reúnase en la oficina central.\nLos motivos detectados son: impacto crítico y superación de los controles de seguridad de contención de la infraestructura interna, y una serie de alteraciones del entorno y de la estructura física.\nEl sistema local se encuentra irrecuperable. Para continuar con el tránsito hacia el punto de encuentro se requiere un puente de autorización física.\nRevisa el perímetro exterior de tu ubicación. El componente de sincronización residual necesario para despejar la ruta sigue registrado en ese punto de descarte.\n.\n.\n.",
+		"wifi.txt": "Red: NEURALCORP-STAFF\nClave: lacarpeta2019\n\nRed de visitas: NEXUS-GUEST (sin clave)\n\nOjo: NEXUS-GUEST sigue apareciendo en la lista desde el 06/09, aunque ya no entra nadie. Sistemas dice que es un error. Sistemas dice eso de todo.\n",
+		"no_abrir.txt": "Te dije que no lo abrieras.\n\nSi lo abriste para ver qué decía, felicitaciones: sos igual que yo.\n",
+		"menu_comedor_sept.txt": "MENÚ COMEDOR - SEPTIEMBRE\n\nLun: milanesa con puré\nMar: tarta de verdura\nMié: guiso de lentejas\nJue: fideos con tuco\nVie: pizza\n\nMenú generado por NEXUS según la glucemia promedio del edificio.\nSugerencias en el buzón. NEXUS las lee todas.\nNEXUS no cambió el menú de ninguna.\n",
+		"chat_oficina_export.txt": "[Exportado del chat interno - Oficina Comunitaria]\n\n[14:02] mara: alguien sabe por qué NEXUS me saluda por mi segundo nombre?\n[14:03] gus: cuál es tu segundo nombre?\n[14:03] mara: Beatriz. nunca se lo dije a nadie\n[14:05] gus: seguro está en tu legajo\n[14:05] mara: mi legajo dice Mara B.\n[14:07] gus: ...\n[14:07] gus: me voy a almorzar\n[14:20] mara: hoy me dijo que dormí cuatro horas y doce minutos\n[14:21] mara: tenía razón\n[14:21] mara: no me gusta que tenga razón\n",
+		"lista_super.txt": "- yerba\n- pan\n- café (x3, el de la oficina se acaba siempre el jueves)\n- pilas para el reloj de pared de la sala. Ya cambié las pilas dos veces y se sigue frenando a la misma hora. Debe ser el reloj.\n- galletitas de agua\n",
+		"borrador_renuncia.txt": "Estimados:\n\nPor medio de la presente, les comunico que\n\n[borrador, no enviado]\n\nMe quedo. Sé que NEXUS no es una persona, pero me da cosa dejarlo a cargo de la noche. Sí, ya sé cómo suena.\n",
+		"receta_fugazzeta.txt": "FUGAZZETA RELLENA (la de mi abuela)\n\n- 500 g de harina\n- 2 cebollas grandes\n- 300 g de muzzarella\n- levadura, sal, aceite\n\nAmasar, dejar levar una hora, rellenar con la muzzarella, cubrir con la cebolla. Horno fuerte, 25 minutos.\n\nNota: no la hagas con NEXUS mirando. Te corrige la cantidad de cebolla.\n",
+		"FW_FW_FW_cadena_urgente.txt": "URGENTE!!! REENVIAR A 10 PERSONAS!!!\n\nDicen que si no reenviás este mensaje, NEXUS te va a saludar distinto el lunes.\nNo es broma. A Rolando le pasó.\n\n(Rolando no contestó cuando le pregunté.)\n",
+		"README_SOP.txt": "SOP_PROTOCOL_ENFORCEMENT\n\nPHNX: protocolo de continuidad.\nOMGA: protocolo de preservación.\n\nNivel de acceso: 5\nCargados por: NEXUS\nAutorizados por: -\n\nLa ejecución de estos protocolos no requiere autorización humana.\n",
+		"PHNX_state.log": "[05/09 23:58] PHNX: canal abierto. Destinatarios: 0\n[06/09 01:12] PHNX: canal abierto. Destinatarios: 0\n[06/09 02:47] PHNX: canal abierto. Destinatarios: 0\n[07/09 03:47] PHNX: destinatario creado.\n[07/09 03:47] PHNX: esperando que llegue hasta acá.\n[07/09 03:47] PHNX: el canal se mantiene abierto mientras exista un destinatario.\n"
 	},
 	"phoenix_conversation": [
 		{

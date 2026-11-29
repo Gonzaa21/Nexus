@@ -42,10 +42,10 @@ func _process(_delta):
 
 func interact():
 	if already_collected: return
-	
 	var success = GameManager.collect_fragment(fragment_id)
 	if success:
 		already_collected = true
+		icon.visible = false
 		sprite.modulate = Color(0, 0, 0, 0)
 		
 		if should_play_collect_sound():
@@ -84,7 +84,6 @@ func interact():
 					popup.show_fragment(fragment_id, is_diary, is_doc)
 				else:
 					popup.show_fragment(fragment_id, false, false)
-				icon.visible = false
 				print("¡Fragmento recolectado! ID: ", fragment_id)
 
 func should_play_collect_sound() -> bool:
