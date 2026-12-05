@@ -14,10 +14,15 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="The Fracture"
+config/name="Nexus"
 run/main_scene="uid://dykgdciwbdpma"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+boot_splash/image="uid://cdjg8yt3nwgug"
+config/icon="uid://k6r4b2cf011f"
+boot_splash/minimum_display_time=5
 
 [autoload]
 
@@ -39,7 +44,8 @@ file_logging/enable_file_logging=true
 [display]
 
 window/size/viewport_width=480
-window/size/viewport_height=270
+window/size/viewport_height=272
+window/size/mode=3
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
