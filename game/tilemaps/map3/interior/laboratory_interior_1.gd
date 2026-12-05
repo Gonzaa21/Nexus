@@ -13,5 +13,4 @@ func _ready():
 	
 	if not AlarmManager.running and not AlarmManager.finished:
 		GameManager.reset_basement()
-		await CinematicsManager.play("intrusion")
 		AlarmManager.start(LAB_TIME)

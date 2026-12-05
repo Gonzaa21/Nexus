@@ -8,6 +8,10 @@ signal omega_triggered
 
 signal basement_system_changed(system_id: String, active: bool)
 
+# starting cinematic
+var next_spawn_id: String = ""
+var input_locked: bool = false
+var plaza_intro_played: bool = false
 # fragments var
 var fragments_database = {}
 var fragments_collected = []
@@ -26,7 +30,7 @@ var filesystem_data: Dictionary = {}
 var current_directory: String = "C:\\Users\\User"
 var phoenix_viewed: bool = false
 var omega_decrypted: bool = false
-var degradation_speed_multiplier: float = 0.7
+var degradation_speed_multiplier: float = 0.5
 var degradation_elapsed: float = 0.0
 var degradation_limit: float = 540
 var glitch_timer: Timer

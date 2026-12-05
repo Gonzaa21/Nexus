@@ -31,7 +31,7 @@ uniform bool use_vision_circle = true;
 // Linterna (cono)
 uniform float flashlight_enabled : hint_range(0.0, 1.0) = 0.0;
 uniform vec2 flashlight_dir = vec2(1.0, 0.0);
-uniform float flashlight_range : hint_range(20.0, 400.0) = 200.0;
+uniform float flashlight_range : hint_range(20.0, 400.0) = 400.0;
 uniform float flashlight_range_softness : hint_range(1.0, 200.0) = 40.0;
 uniform float flashlight_half_angle : hint_range(0.1, 1.5) = 0.5;
 uniform float flashlight_edge_softness : hint_range(0.05, 1.0) = 0.45;
