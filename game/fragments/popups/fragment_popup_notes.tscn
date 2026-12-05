@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cqu86t3bf5iyr" path="res://assets/backgrounds_popup/notes_ui.png" id="2_rbnrl"]
 [ext_resource type="FontFile" uid="uid://cxrj7pyehmvi0" path="res://assets/fonts/Silkscreen-Bold.ttf" id="3_dbb01"]
 [ext_resource type="FontFile" uid="uid://doq0pkqhisswv" path="res://assets/fonts/Silkscreen-Regular.ttf" id="4_o6ejt"]
-[ext_resource type="FontFile" uid="uid://bre5y5tbr188r" path="res://assets/fonts/Electrolize-Regular.ttf" id="4_rbnrl"]
+[ext_resource type="FontFile" uid="uid://bq2hpbhx6upog" path="res://assets/fonts/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf" id="4_rbnrl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbnrl"]
 bg_color = Color(0, 0, 0, 0.60784316)

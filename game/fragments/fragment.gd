@@ -1,11 +1,12 @@
 extends Area2D
-enum PopupStyle { WARNING, DOCUMENT, DIARY, NOTES, DIALOGUE, IMAGE}
+enum PopupStyle { WARNING, DOCUMENT, DIARY, NOTES, DIALOGUE, IMAGE, FILE }
 
 @export var fragment_id: String = ""
 @export var popup_style: PopupStyle = PopupStyle.DOCUMENT 
 @onready var sprite = $Sprite2D
 @onready var icon = $CanvasLayer/TextureRect
 @export var image_texture: Texture2D
+@export var file_texture: Texture2D
 
 var player_nearby: bool = false
 var already_collected: bool = false
@@ -75,6 +76,13 @@ func interact():
 			PopupStyle.IMAGE:
 				var image_popup = get_tree().current_scene.get_node_or_null("FragmentPopupPhoto")
 				if image_popup: image_popup.show_photo(image_texture, [])
+			PopupStyle.FILE:
+				var file_popup = get_tree().current_scene.get_node_or_null("FragmentPopupFile")
+				if file_popup:
+					if file_popup.has_method("show_file"):
+						file_popup.show_file(fragment_id, file_texture)
+					elif file_popup.has_method("show_fragment"):
+						file_popup.show_fragment(fragment_id, false, false)
 		
 		if popup_node_name != "":
 			var popup = get_tree().current_scene.get_node_or_null(popup_node_name)
@@ -87,4 +95,10 @@ func interact():
 				print("¡Fragmento recolectado! ID: ", fragment_id)
 
 func should_play_collect_sound() -> bool:
-	return popup_style == PopupStyle.DOCUMENT or popup_style == PopupStyle.NOTES or popup_style == PopupStyle.IMAGE or popup_style == PopupStyle.DIARY
+	return (
+		popup_style == PopupStyle.DOCUMENT
+		or popup_style == PopupStyle.NOTES
+		or popup_style == PopupStyle.IMAGE
+		or popup_style == PopupStyle.DIARY
+		or popup_style == PopupStyle.FILE
+	)

@@ -6,10 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://5c1j15ct2edd" path="res://assets/interior/TILESET_LABORATORY_limits.png" id="2_ltvtr"]
 [ext_resource type="PackedScene" uid="uid://cruxte650capa" path="res://game/player/player.tscn" id="2_p7lej"]
 [ext_resource type="PackedScene" uid="uid://in4n1whx7esl" path="res://game/fragments/popups/fragment_popup_document.tscn" id="2_wqgh1"]
+[ext_resource type="PackedScene" uid="uid://b0jf85j76skbw" path="res://game/fragments/popups/fragment_popup_file.tscn" id="4_0bsa1"]
 [ext_resource type="PackedScene" uid="uid://cgtcobavg7vmk" path="res://game/tilemaps/map3/interior/flick_lights.tscn" id="4_asrsp"]
 [ext_resource type="Texture2D" uid="uid://c4ew7bhjlbjgo" path="res://assets/interior/PostApoc_Workshop_WithShadow.png" id="4_csg8e"]
 [ext_resource type="Texture2D" uid="uid://c4wv5dlit7fly" path="res://assets/interior/post apoc office furniture set updated.png" id="4_quvhp"]
 [ext_resource type="Texture2D" uid="uid://bwl1yf1rccefa" path="res://assets/interior/post apoc shelter furniture set updated.png" id="5_csg8e"]
+[ext_resource type="PackedScene" uid="uid://b3xst03ftir7h" path="res://game/fragments/popups/fragment_popup_notes.tscn" id="5_f6sl8"]
 [ext_resource type="Texture2D" uid="uid://cal4x6qbacepq" path="res://assets/interior/PostApoc_Workshop_Icons.png" id="5_v8or0"]
 [ext_resource type="Texture2D" uid="uid://4qovepp55wnw" path="res://assets/interior/dirty_set_withshadow.png" id="7_s5sbi"]
 [ext_resource type="PackedScene" uid="uid://crw7417dfa2lo" path="res://game/objects/door_1.tscn" id="8_ei86e"]
@@ -5931,6 +5933,12 @@ reacts_to_generator = true
 [node name="FragmentPopupDoc" parent="." unique_id=1398118531 instance=ExtResource("2_wqgh1")]
 layer = 3
 
+[node name="FragmentPopupFile" parent="." unique_id=43515646 instance=ExtResource("4_0bsa1")]
+layer = 3
+
+[node name="FragmentPopupNotes" parent="." unique_id=155521319 instance=ExtResource("5_f6sl8")]
+layer = 3
+
 [node name="Lights" parent="." unique_id=1582807195 instance=ExtResource("4_asrsp")]
 position = Vector2(166.5, 215.50003)
 scale = Vector2(0.27734372, 0.24609365)
@@ -6104,6 +6112,7 @@ popup_style = 2
 [node name="Fragment" parent="." unique_id=696808208 instance=ExtResource("8_v8or0")]
 position = Vector2(306, 128)
 fragment_id = "cajon_auditoria"
+popup_style = 6
 
 [node name="Fragment2" parent="." unique_id=649299565 instance=ExtResource("8_v8or0")]
 position = Vector2(379, 130)
@@ -6112,10 +6121,12 @@ fragment_id = "cajon_fase_final"
 [node name="Fragment3" parent="." unique_id=597828529 instance=ExtResource("8_v8or0")]
 position = Vector2(389, 61)
 fragment_id = "cajon_lucia_acceso"
+popup_style = 6
 
 [node name="Fragment4" parent="." unique_id=192011137 instance=ExtResource("8_v8or0")]
 position = Vector2(348, 129)
 fragment_id = "cajon_mia"
+popup_style = 6
 
 [node name="Fragment5" parent="." unique_id=2017962113 instance=ExtResource("8_v8or0")]
 position = Vector2(160, 102)
@@ -6124,6 +6135,11 @@ fragment_id = "cajon_presupuesto"
 [node name="Fragment6" parent="." unique_id=358642626 instance=ExtResource("8_v8or0")]
 position = Vector2(371, 217)
 fragment_id = "cajon_bitacora_chen"
+popup_style = 3
+
+[node name="Fragment7" parent="." unique_id=451680169 instance=ExtResource("8_v8or0")]
+position = Vector2(388, 101)
+fragment_id = "protocolo_emergencia"
 
 [node name="Door1" parent="." unique_id=1253240259 instance=ExtResource("8_ei86e")]
 position = Vector2(0, 216)

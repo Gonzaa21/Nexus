@@ -93,7 +93,6 @@ func process_command(input: String):
 		"dir": TerminalCommands.cmd_dir(self)
 		"cd": TerminalCommands.cmd_cd(self, argument)
 		"type": TerminalCommands.cmd_type(self, argument)
-		"netstat": TerminalCommands.cmd_netstat(self)
 		"exit": TerminalCommands.cmd_exit(self)
 		_:
 			print_line("'" + command + "' is not recognized as an internal or external command.")

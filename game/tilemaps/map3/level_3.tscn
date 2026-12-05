@@ -6,7 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://cbw482er8qe61" path="res://game/player/limits/limits.tscn" id="3_euvld"]
 [ext_resource type="PackedScene" uid="uid://in4n1whx7esl" path="res://game/fragments/popups/fragment_popup_document.tscn" id="3_k65yf"]
 [ext_resource type="PackedScene" uid="uid://dck3k86gujnd1" path="res://game/settings/filter/filter.tscn" id="4_83qqx"]
+[ext_resource type="Texture2D" uid="uid://cnffr8uwdk2ua" path="res://assets/photos/Back.png" id="4_ur8w8"]
 [ext_resource type="PackedScene" uid="uid://dlttaeauhfxvp" path="res://game/fragments/popups/fragment_popup_photo.tscn" id="4_wfijn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14lxm"]
+atlas = ExtResource("4_ur8w8")
+region = Rect2(0, 128, 256, 121)
 
 [node name="Level3" type="Node2D" unique_id=1226103913]
 y_sort_enabled = true
@@ -16,6 +21,7 @@ script = ExtResource("1_b83io")
 
 [node name="FragmentPopupPhoto" parent="." unique_id=66329717 instance=ExtResource("4_wfijn")]
 layer = 3
+back_texture = SubResource("AtlasTexture_14lxm")
 
 [node name="FragmentPopupDoc" parent="." unique_id=1398118531 instance=ExtResource("3_k65yf")]
 layer = 3

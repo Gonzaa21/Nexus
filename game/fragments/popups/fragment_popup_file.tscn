@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://b0jf85j76skbw"]
+
+[ext_resource type="Texture2D" uid="uid://1xo6no40o334" path="res://assets/backgrounds_popup/archive_ui.png" id="1_ffjqa"]
+[ext_resource type="Script" uid="uid://tweu1u7806s5" path="res://game/fragments/popups/fragment_popup_BASE.gd" id="1_kqlih"]
+[ext_resource type="FontFile" uid="uid://cxrj7pyehmvi0" path="res://assets/fonts/Silkscreen-Bold.ttf" id="2_kqlih"]
+[ext_resource type="FontFile" uid="uid://doq0pkqhisswv" path="res://assets/fonts/Silkscreen-Regular.ttf" id="3_s31xx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jj0h8"]
+bg_color = Color(0, 0, 0, 0.60784316)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k228n"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vxkdy"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4i2dr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0up6e"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="FragmentPopupFile" type="CanvasLayer" unique_id=43515646]
+process_mode = 3
+script = ExtResource("1_kqlih")
+
+[node name="Panel" type="Panel" parent="." unique_id=1203211556]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -239.0
+offset_top = -135.0
+offset_right = 241.0
+offset_bottom = 137.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jj0h8")
+
+[node name="BackgroundTexture" type="TextureRect" parent="Panel" unique_id=852404524]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = -132.0
+offset_right = 148.375
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ffjqa")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=329564808]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.0
+offset_top = -72.0
+offset_right = 135.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="Control" parent="Panel/MarginContainer" unique_id=526869868]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="Control" parent="Panel/MarginContainer/VBoxContainer" unique_id=1702057325]
+anchors_preset = 0
+offset_top = 12.0
+offset_right = 141.0
+offset_bottom = 12.0
+
+[node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1884887118]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 17.5
+offset_top = -8.0
+offset_right = 129.0
+offset_bottom = 5.0
+theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("2_kqlih")
+theme_override_font_sizes/font_size = 8
+text = "Titlelabel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1002574237]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 7.0
+offset_right = 129.0
+offset_bottom = 121.0
+
+[node name="ContentLabel" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer/VBoxContainer2/VBoxContainer" unique_id=512731302]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 0.5529412)
+theme_override_constants/shadow_outline_size = 3
+theme_override_constants/text_highlight_h_padding = 3
+theme_override_fonts/normal_font = ExtResource("3_s31xx")
+theme_override_font_sizes/normal_font_size = 5
+bbcode_enabled = true
+text = "ContentLabel"
+fit_content = true
+autowrap_mode = 2
+justification_flags = 235
+
+[node name="MetadataLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/VBoxContainer2/VBoxContainer" unique_id=1459545702]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15686275, 0.15686275, 0.15686275, 0.827451)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("3_s31xx")
+theme_override_font_sizes/font_size = 5
+text = "MetadataLabel"
+
+[node name="CloseButton" type="Button" parent="Panel" unique_id=510527895]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 167.0
+offset_top = 232.0
+offset_right = 297.0
+offset_bottom = 255.0
+theme_override_colors/font_pressed_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/font_hover_color = Color(0.8628672, 0.86248714, 0.010429741, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/icon_normal_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/icon_focus_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/icon_pressed_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/icon_hover_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("3_s31xx")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_k228n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vxkdy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4i2dr")
+theme_override_styles/focus = SubResource("StyleBoxFlat_0up6e")
+text = "[Continuar]"

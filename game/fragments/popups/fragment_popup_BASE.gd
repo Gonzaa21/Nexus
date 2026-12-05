@@ -15,6 +15,8 @@ extends CanvasLayer
 @export var diary_texture: Texture2D
 @export var back_texture: Texture2D
 
+@export var file_texture: Texture2D
+
 @export_group("Doc Transform")
 @export var doc_size: Vector2 = Vector2(581.25, 496.0)
 @export var doc_position: Vector2 = Vector2(-72.0, -80.0)
@@ -154,7 +156,7 @@ func _format_lots(lots: Array) -> String:
 		for i in group:
 			if i < lots.size():
 				all_parts.append(str(lots[i]))
-	return "  ".join(all_parts)
+	return "lote n° " + "  ".join(all_parts)
 
 func _on_photo_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -163,6 +165,40 @@ func _on_photo_gui_input(event: InputEvent) -> void:
 		_showing_back = not _showing_back
 		_apply_side()
 		photo_texture.accept_event()
+
+func show_file(fragment_id: String, custom_texture: Texture2D = null):
+	var fragment_data = GameManager.fragments_database.get(fragment_id)
+	if fragment_data == null:
+		print("ERROR: Fragmento de archivo no encontrado: ", fragment_id)
+		return
+	
+	_restore_default_layout()
+	
+	var active_file_tex := custom_texture if custom_texture != null else file_texture
+	if background_texture and active_file_tex != null:
+		background_texture.texture = active_file_tex
+	
+	if title_label:
+		title_label.visible = true
+		title_label.text = fragment_data.get("title", fragment_id.capitalize())
+	
+	if content_label:
+		content_label.visible = true
+		content_label.text = fragment_data.get("content", "")
+	
+	if metadata_label:
+		metadata_label.visible = true
+		var metadata_parts: Array[String] = []
+		if "date" in fragment_data:
+			metadata_parts.append(str(fragment_data["date"]))
+		if "author" in fragment_data:
+			metadata_parts.append(str(fragment_data["author"]))
+		if "file_type" in fragment_data:
+			metadata_parts.append(str(fragment_data["file_type"]))
+		metadata_label.text = " | ".join(metadata_parts)
+	
+	panel.visible = true
+	Global.input_locked = true
 
 func _on_close_button_pressed():
 	panel.visible = false
@@ -178,4 +214,8 @@ func _on_close_button_pressed():
 	if content_label:
 		content_label.text = ""
 		content_label.visible = true
+	if title_label:
+		title_label.visible = true
+	if metadata_label:
+		metadata_label.visible = true
 	Global.input_locked = false

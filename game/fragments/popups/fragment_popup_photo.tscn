@@ -5,7 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c4x1ou8w2nyp0" path="res://assets/objects/popup_dashboard2.png" id="2_cwqeq"]
 [ext_resource type="FontFile" uid="uid://cxrj7pyehmvi0" path="res://assets/fonts/Silkscreen-Bold.ttf" id="3_xrrpy"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wlddm"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwqeq"]
+bg_color = Color(0, 0, 0, 0.60784316)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrrpy"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -31,7 +32,7 @@ offset_top = -1.0
 offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_wlddm")
+theme_override_styles/panel = SubResource("StyleBoxFlat_cwqeq")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1769698020]
 layout_mode = 0
@@ -54,7 +55,6 @@ layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("1_rqnsu")
 theme_override_font_sizes/normal_font_size = 8
 bbcode_enabled = true
-text = "key code"
 fit_content = true
 
 [node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer/VBoxContainer" unique_id=1516114025]
@@ -65,20 +65,23 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="LotsLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/TextureRect" unique_id=22620032]
+modulate = Color(1, 1, 1, 0.7176471)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -92.125
-offset_top = -11.5
-offset_right = 92.125
-offset_bottom = 11.5
+offset_left = -176.125
+offset_top = -69.5
+offset_right = 8.125
+offset_bottom = -46.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.18039216, 0.16078432, 0.14117648, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.08627451)
 theme_override_fonts/font = ExtResource("1_rqnsu")
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 7
 horizontal_alignment = 1
 
 [node name="MetadataLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1902692612]
