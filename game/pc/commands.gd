@@ -8,7 +8,6 @@ static func cmd_help(terminal) -> void:
 	terminal.print_line(" dir                : List files and folders in current directory")
 	terminal.print_line(" cd <dir>           : Change directory (cd .. to go back)")
 	terminal.print_line(" type <file.txt>    : Display contents of a file")
-	terminal.print_line(" netstat            : Display network connections")
 	terminal.print_line(" exit               : Close terminal")
 
 static func cmd_dir(terminal) -> void:
@@ -176,9 +175,6 @@ static func cmd_type(terminal, argument: String) -> void:
 	
 	# Archivo normal, mostrar contenido
 	terminal.print_line(content)
-	
-static func cmd_netstat(_terminal) -> void:
-	pass
 
 static func cmd_exit(terminal) -> void:
 	await terminal.get_tree().create_timer(0.5).timeout
