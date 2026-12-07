@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c0sp8xcncxmp0"]
+
+[ext_resource type="Script" uid="uid://wye8pg2q7fnk" path="res://game/cinematics/endings/ending_bad.gd" id="1_bbbai"]
+[ext_resource type="PackedScene" uid="uid://3eo53nxbeeis" path="res://game/cinematics/introduction/starting_cinematic.tscn" id="2_4pvwv"]
+[ext_resource type="AudioStream" uid="uid://w7il3n4uy1an" path="res://assets/sound/effects/cinematics/cutsfx.mp3" id="3_4pvwv"]
+
+[node name="EndingBad" type="CanvasLayer" unique_id=428555065]
+layer = 6768
+script = ExtResource("1_bbbai")
+next_scene = "res://game/tilemaps/map2/level_2.tscn"
+
+[node name="StartingCinematic" parent="." unique_id=1971392671 instance=ExtResource("2_4pvwv")]
+
+[node name="Static" type="ColorRect" parent="." unique_id=2011747227]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Black" type="ColorRect" parent="." unique_id=467500730]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CutSfx" type="AudioStreamPlayer" parent="." unique_id=1131483553]
+stream = ExtResource("3_4pvwv")
+bus = &"SFX"

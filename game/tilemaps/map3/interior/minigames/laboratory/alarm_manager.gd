@@ -7,7 +7,7 @@ signal pulse_fired(duration: float)
 
 const HUD_SCENE := preload("res://game/tilemaps/map3/interior/minigames/laboratory/hud_timer.tscn")
 const FX_SCRIPT := preload("res://game/tilemaps/map3/interior/minigames/laboratory/alarm_sfx.gd")
-const BAD_END_NEXT_SCENE := "res://game/tilemaps/map2/level_2.tscn"
+const BAD_END_SCENE := "res://game/cinematics/endings/ending_bad.tscn"
 
 const FIRST_PULSE_DELAY := 5.0
 const PULSE_MIN_INTERVAL := 8.0
@@ -48,17 +48,18 @@ func start(seconds: float) -> void:
 	GameManager.lower_background_music(-26.0, 1.5)
 	time_changed.emit(time_left)
 
-func stop() -> void:
+func stop(restore_music := true) -> void:
 	running = false
 	finished = true
 	watchers = 0
 	speed_multiplier = 1.0
 	_free_hud()
 	_free_fx()
-	GameManager.restore_background_music(1.5)
+	if restore_music:
+		GameManager.restore_background_music(1.5)
 
-func reset() -> void:
-	stop()
+func reset(restore_music := true) -> void:
+	stop(restore_music)
 	finished = false
 
 func set_zone(basement: bool) -> void:
@@ -115,6 +116,8 @@ func _free_fx() -> void:
 		_fx = null
 
 func _on_time_up() -> void:
-	reset()
+	reset(false)
 	GameManager.reset_basement()
-	await CinematicsManager.play("final_malo", BAD_END_NEXT_SCENE)
+	Global.ending_chosen = "bad"
+	Global.input_locked = true
+	TransitionEffect.fade_to_scene(BAD_END_SCENE)

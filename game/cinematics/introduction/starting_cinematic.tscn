@@ -7,10 +7,10 @@
 [ext_resource type="Shader" uid="uid://bvg2kopwpvdcw" path="res://game/cinematics/introduction/glitch.gdshader" id="4_0l0ym"]
 [ext_resource type="Texture2D" uid="uid://dtjupwfyh1iwu" path="res://game/cinematics/introduction/level1_night.png" id="4_4b5a2"]
 [ext_resource type="Shader" uid="uid://bswnusjbgfalu" path="res://game/fragments/popups/cctv.gdshader" id="6_e373l"]
-[ext_resource type="AudioStream" uid="uid://deosi5531x73n" path="res://assets/sound/effects/cinematic_intro/environment_park.mp3" id="7_wjcjk"]
+[ext_resource type="AudioStream" uid="uid://deosi5531x73n" path="res://assets/sound/effects/cinematics/environment_park.mp3" id="7_wjcjk"]
 [ext_resource type="AudioStream" uid="uid://djfo0t2uqpx1o" path="res://assets/sound/effects/pc/radio_noise.mp3" id="8_e373l"]
-[ext_resource type="AudioStream" uid="uid://bqbysphsnvf3w" path="res://assets/sound/horror/suspense.mp3" id="8_qiip4"]
-[ext_resource type="AudioStream" uid="uid://6rt6vxgbhxh8" path="res://assets/sound/effects/cinematic_intro/security_camera_hum.mp3" id="9_qiip4"]
+[ext_resource type="AudioStream" uid="uid://bqbysphsnvf3w" path="res://assets/sound/effects/cinematics/suspense.mp3" id="8_qiip4"]
+[ext_resource type="AudioStream" uid="uid://6rt6vxgbhxh8" path="res://assets/sound/effects/cinematics/security_camera_hum.mp3" id="9_qiip4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wjcjk"]
 shader = ExtResource("2_da5s3")
@@ -350,12 +350,16 @@ libraries/ = SubResource("AnimationLibrary_b6t18")
 
 [node name="Suspense" type="AudioStreamPlayer" parent="." unique_id=768392281]
 stream = ExtResource("8_qiip4")
+bus = &"SFX"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=239765456]
 stream = ExtResource("7_wjcjk")
+bus = &"Music"
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=173688580]
 stream = ExtResource("8_e373l")
+bus = &"Music"
 
 [node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=123699827]
 stream = ExtResource("9_qiip4")
+bus = &"SFX"

@@ -42,11 +42,11 @@ const SPEED_MAX := 24.0
 const USE_TINTS := true
 const TINTS := [
 	Color(1.0, 1.0, 1.0),
-	Color(0.9, 0.8, 0.8),
-	Color(0.8, 0.9, 0.85),
-	Color(0.85, 0.85, 1.0),
-	Color(1.0, 0.92, 0.75),
-	Color(0.9, 0.82, 0.95),
+	Color(0.953, 0.904, 0.904, 1.0),
+	Color(0.877, 0.939, 0.908, 1.0),
+	Color(0.917, 0.917, 1.0, 1.0),
+	Color(1.0, 0.933, 0.789, 1.0),
+	Color(0.949, 0.909, 0.974, 1.0),
 ]
 
 @export var variants: Array[SpriteFrames] = []
@@ -68,6 +68,7 @@ const TINTS := [
 @onready var static_sfx: AudioStreamPlayer = $AudioStreamPlayer2
 @onready var hum: AudioStreamPlayer = $AudioStreamPlayer3
 @onready var suspense := get_node_or_null("Suspense") as AudioStreamPlayer
+var suspense_offset_db := 0.0   # junto a las otras variables
 
 var _clock_running := true
 var _walking := true
@@ -78,7 +79,6 @@ var _walkers: Array[Dictionary] = []
 		clock_minutes = value
 		if is_node_ready() and _clock_running:
 			_refresh_clock()
-
 
 func _ready() -> void:
 	print("[StartingCinematic] _ready -> current_scene: ", get_tree().current_scene)
@@ -98,18 +98,17 @@ func _ready() -> void:
 	if get_tree().current_scene == self:
 		run_sequence()
 
-
 func run_sequence() -> void:
 	if not anim.has_animation("intro"):
 		push_warning("StartingCinematic: falta la animación 'intro'.")
 		return
 	_drop_script_tracks()
 	clock_minutes = CLOCK_START
-
+	
 	var clock_tw := create_tween()
 	clock_tw.tween_interval(CLOCK_DELAY)
 	clock_tw.tween_property(self, "clock_minutes", CLOCK_END, CLOCK_DURATION)
-
+	
 	var phase_tw := create_tween()
 	phase_tw.tween_interval(T_FEED_ON)
 	phase_tw.tween_callback(_set_phase.bind("day"))
@@ -117,15 +116,14 @@ func run_sequence() -> void:
 	phase_tw.tween_callback(_set_phase.bind("night"))
 	phase_tw.tween_interval(T_BLACK - T_JUMP)
 	phase_tw.tween_callback(_set_phase.bind("off"))
-
+	
 	var vanish_tw := create_tween()
 	vanish_tw.tween_interval(FIGURES_VANISH_AT)
 	vanish_tw.tween_callback(func(): figures.visible = false)
-
+	
 	GameManager.lower_background_music(-40.0, 0.5)
 	anim.play("intro")
 	await anim.animation_finished
-
 
 func _set_phase(phase: String) -> void:
 	if plaza_day:
@@ -140,8 +138,6 @@ func _set_phase(phase: String) -> void:
 	if DEBUG:
 		print("[Cinemática] fase = ", phase, "  caminantes = ", _walkers.size())
 
-
-# Si la animación trae pistas viejas de lo que ahora maneja el script, se descartan.
 func _drop_script_tracks() -> void:
 	var a := anim.get_animation("intro")
 	for path in [".:clock_minutes", "PlazaDia:visible", "PlazaNoche:visible", "Figures:visible"]:
@@ -161,7 +157,6 @@ func _ensure_fade_overlay() -> void:
 	if bar_up and bar_up.get_parent() == self:
 		move_child(_fade_overlay, bar_up.get_index())
 
-
 func _fade_in_screen(duration: float) -> void:
 	_ensure_fade_overlay()
 	if _fade_tw and _fade_tw.is_valid():
@@ -174,21 +169,22 @@ func _fade_in_screen(duration: float) -> void:
 		_fade_overlay.visible = false
 	)
 
+
 # ---------------------------------------------------------------- layout
+
 
 func _fix_draw_order() -> void:
 	move_child(glitch, marco.get_index())
-
 
 func _layout() -> void:
 	for c in [background, marco, glitch]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	
+		
 	if cctv:
 		cctv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cctv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	
+		
 	for tex in [plaza_day, plaza_night]:
 		if tex == null:
 			continue
@@ -211,7 +207,6 @@ func _layout() -> void:
 	bar_up.position = Vector2(0, -BAR_H - 2.0)
 	bar_down.position = Vector2(0, VIEW.y + 2.0)
 
-
 func _reset_state() -> void:
 	_fade_overlay.visible = true
 	background.visible = true
@@ -226,7 +221,6 @@ func _reset_state() -> void:
 	if mat:
 		mat.set_shader_parameter("intensity", 0.0)
 
-
 func _style_label(l: Label) -> void:
 	l.add_theme_font_override("font", FONT)
 	l.add_theme_font_size_override("font_size", 8)
@@ -240,7 +234,9 @@ func _style_label(l: Label) -> void:
 	l.size = Vector2.ZERO
 	l.reset_size()
 
+
 # ---------------------------------------------------------------- timestamp
+
 
 func _refresh_clock() -> void:
 	var total := int(clock_minutes)
@@ -252,12 +248,13 @@ func _refresh_clock() -> void:
 		h12 = 12
 	timestamp.text = "%s  %02d:%02d %s" % [FEED_DATE, h12, minutes, suffix]
 
-
 func jump_timestamp() -> void:
 	_clock_running = false
 	timestamp.text = CUT_TEXT
 
+
 # ---------------------------------------------------------------- figuras
+
 
 func _start_figures() -> void:
 	figures.y_sort_enabled = true
@@ -309,13 +306,11 @@ func _start_figures() -> void:
 		})
 		i += 1
 
-
 func _process(delta: float) -> void:
 	if not _walking:
 		return
 	for w in _walkers:
 		_step_walker(w, delta)
-
 
 func _step_walker(w: Dictionary, delta: float) -> void:
 	var s: AnimatedSprite2D = w["sprite"]
@@ -335,7 +330,6 @@ func _step_walker(w: Dictionary, delta: float) -> void:
 	s.global_position += to_target / dist * move
 	_play_walk(w, to_target)
 
-
 func _play_walk(w: Dictionary, dir: Vector2) -> void:
 	var key: String
 	if absf(dir.x) > absf(dir.y):
@@ -354,7 +348,6 @@ func _play_walk(w: Dictionary, dir: Vector2) -> void:
 		s.flip_h = (key == "left")
 		s.play("walk")
 
-
 func _look_at_camera() -> void:
 	_walking = false
 	for f in figures.get_children():
@@ -365,7 +358,9 @@ func _look_at_camera() -> void:
 		s.speed_scale = 1.0
 		s.play(ANIM_LOOK)
 
+
 # ---------------------------------------------------------------- marco
+
 
 func _build_marco_placeholder() -> void:
 	if marco.texture != null:
@@ -397,15 +392,12 @@ func _play(p: AudioStreamPlayer) -> void:
 	if p.stream:
 		p.play()
 
-
 func start_hum() -> void:
 	hum.pitch_scale = 1.0
 	_play(hum)
 
-
 func start_ambience() -> void:
 	_play(ambient)
-
 
 func on_stare() -> void:
 	_look_at_camera()
@@ -413,10 +405,8 @@ func on_stare() -> void:
 	hum.stop()
 	_start_suspense()
 
-
 func play_static() -> void:
 	_play(static_sfx)
-
 
 func on_cut_to_black() -> void:
 	static_sfx.stop()
@@ -429,17 +419,16 @@ func on_cut_to_black() -> void:
 		tw.tween_property(hum, "volume_db", -80.0, 2.2)
 		tw.tween_callback(hum.stop)
 
-
 func _start_suspense() -> void:
 	if suspense == null or suspense.stream == null:
 		return
 	if suspense.playing:
 		return
-	suspense.volume_db = SUSPENSE_START_DB
+	suspense.volume_db = SUSPENSE_START_DB + suspense_offset_db
 	suspense.play()
 	var tw := create_tween()
 	tw.tween_interval(0.4)
-	tw.tween_property(suspense, "volume_db", SUSPENSE_PEAK_DB, SUSPENSE_RISE)
+	tw.tween_property(suspense, "volume_db", SUSPENSE_PEAK_DB + suspense_offset_db, SUSPENSE_RISE)
 
 func _stop_suspense() -> void:
 	if suspense == null or not suspense.playing:
