@@ -15,7 +15,7 @@ const CLOCK_END := 510.0   # 08:30 AM
 const CLOCK_DELAY := 1.5
 const CLOCK_DURATION := 8.0
 
-# Momentos de la cinemática (segundos). Tienen que coincidir con la animación "intro".
+# Momentos de la cinemática. Coincidir con la animación "intro".
 const T_FEED_ON := 1.5  # aparece el feed (plaza de día)
 const T_JUMP := 9.5     # salto a 03:47 AM (plaza de noche)
 const T_BLACK := 12.3   # corte a negro y apertura de las barras
@@ -30,6 +30,7 @@ const SUSPENSE_RISE := 1.4
 
 # --- Figuras ---------------------------------------------------------------
 
+const LABEL_MARGIN := Vector2(16.0, 12.0) 
 const ANIM_WALK := {
 	"up": "walk_up",
 	"down": "walk_down",
@@ -68,7 +69,7 @@ const TINTS := [
 @onready var static_sfx: AudioStreamPlayer = $AudioStreamPlayer2
 @onready var hum: AudioStreamPlayer = $AudioStreamPlayer3
 @onready var suspense := get_node_or_null("Suspense") as AudioStreamPlayer
-var suspense_offset_db := 0.0   # junto a las otras variables
+var suspense_offset_db := 0.0
 
 var _clock_running := true
 var _walking := true
@@ -89,7 +90,8 @@ func _ready() -> void:
 		p.bus = "SFX"
 	_layout()
 	_style_label(timestamp)
-	timestamp.position = Vector2(12, 10)
+	_fix_draw_order()
+	timestamp.position = LABEL_MARGIN
 	_start_figures()
 	_build_marco_placeholder()
 	_reset_state()
@@ -173,8 +175,16 @@ func _fade_in_screen(duration: float) -> void:
 # ---------------------------------------------------------------- layout
 
 
+#func _fix_draw_order() -> void:
+	#move_child(glitch, marco.get_index())
+
 func _fix_draw_order() -> void:
-	move_child(glitch, marco.get_index())
+	var order: Array = [background, plaza_day, plaza_night, figures, marco, timestamp, glitch, cctv, _fade_overlay, bar_up, bar_down]
+	var i := 0
+	for n in order:
+		if n != null and n.get_parent() == self:
+			move_child(n, i)
+			i += 1
 
 func _layout() -> void:
 	for c in [background, marco, glitch]:
@@ -364,14 +374,14 @@ func _look_at_camera() -> void:
 
 func _build_marco_placeholder() -> void:
 	if marco.texture != null:
-		return # ya hay arte real
+		return
 	
 	var cam := Label.new()
 	cam.text = "CAM 03 · PLAZA CENTRAL"
 	_style_label(cam)
 	marco.add_child(cam)
 	cam.size = cam.get_combined_minimum_size()
-	cam.position = Vector2(12, VIEW.y - 10 - cam.size.y)
+	cam.position = Vector2(LABEL_MARGIN.x, VIEW.y - LABEL_MARGIN.y - cam.size.y)
 	
 	var rec := Label.new()
 	rec.text = "● REC"
@@ -379,14 +389,15 @@ func _build_marco_placeholder() -> void:
 	rec.add_theme_color_override("font_color", Color(0.9, 0.2, 0.2))
 	marco.add_child(rec)
 	rec.size = rec.get_combined_minimum_size()
-	rec.position = Vector2(VIEW.x - 12 - rec.size.x, 10)
+	rec.position = Vector2(VIEW.x - LABEL_MARGIN.x - rec.size.x, LABEL_MARGIN.y)
 	
 	var tw := create_tween().set_loops()
 	tw.tween_property(rec, "modulate:a", 0.2, 0.5)
 	tw.tween_property(rec, "modulate:a", 1.0, 0.5)
 
+
 # ---------------------------------------------------------------- audio / eventos
-# Estas funciones las llama el AnimationPlayer (pistas de método).
+
 
 func _play(p: AudioStreamPlayer) -> void:
 	if p.stream:

@@ -1,6 +1,6 @@
 extends Node2D
 
-const GOOD_END_NEXT_SCENE := "res://game/tilemaps/map3/level_3.tscn"
+const GOOD_END_SCENE := "res://game/endings/ending_good.tscn"
 
 var _finished: bool = false
 
@@ -26,6 +26,8 @@ func _on_system_changed(_id: String, _active: bool) -> void:
 		return
 	_finished = true
 	GameManager.emergency_disabled = true
-	AlarmManager.stop()
+	AlarmManager.stop(false)
 	await get_tree().create_timer(1.0).timeout
-	CinematicsManager.play("final_bueno", GOOD_END_NEXT_SCENE)
+	Global.ending_chosen = "good"
+	Global.input_locked = true
+	TransitionEffect.fade_to_scene(GOOD_END_SCENE)

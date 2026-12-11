@@ -7,7 +7,7 @@
 [node name="EndingBad" type="CanvasLayer" unique_id=428555065]
 layer = 6768
 script = ExtResource("1_bbbai")
-next_scene = "res://game/tilemaps/map2/level_2.tscn"
+next_scene = "C:/Users/Usuario/Documents/the-fracture/The-Fracture/ui/credits_screen.tscn"
 
 [node name="StartingCinematic" parent="." unique_id=1971392671 instance=ExtResource("2_4pvwv")]
 
