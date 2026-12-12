@@ -148,6 +148,16 @@ func reset_progress(target_marker: String = "LevelEntrance"):
 	var camera: Camera2D = player.get_node("Camera2D")
 	camera.reset_smoothing()
 
+func reset_state() -> void:
+	_stop_ambient_cycle()
+	spawner = null
+	current_scene = null
+	current_level = 0
+	levels_completed = 0
+	has_anomaly = false
+	current_anomaly = null
+	current_entry_side = EntrySide.LEFT
+
 func exit_forest():
 	print("saliste pa")
 	GameManager.change_music("res://assets/sound/music/River's Bend - background_act3.mp3")

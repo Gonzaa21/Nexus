@@ -33,7 +33,6 @@ ForestManager="*res://game/tilemaps/map2/anomalies/forest/forest_manager.gd"
 RegistryManager="*uid://cix6jt3a0f7mg"
 MorseManager="*uid://c12oab6skdbf0"
 AlarmManager="*uid://c05ondlva3c1r"
-CinematicsManager="*uid://b26ggfhtsxrcm"
 Flashlight="*uid://dlrqfwsnrmjff"
 PauseMenu="*uid://d4dvb4ls810lf"
 

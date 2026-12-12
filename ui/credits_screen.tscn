@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://ccrpx3twnu7ro"]
+
+[ext_resource type="Script" uid="uid://c5w13p12njrx4" path="res://ui/credits_screen.gd" id="1_de18o"]
+[ext_resource type="FontFile" uid="uid://bq2hpbhx6upog" path="res://assets/fonts/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf" id="2_phwat"]
+[ext_resource type="FontFile" uid="uid://doq0pkqhisswv" path="res://assets/fonts/Silkscreen-Regular.ttf" id="4_dglud"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ygnrc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phwat"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f5300"]
+
+[node name="CreditsScreen" type="Control" unique_id=643626691]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -480.0
+offset_bottom = -272.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_de18o")
+
+[node name="Background" type="ColorRect" parent="." unique_id=737098801]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 272.0
+mouse_filter = 2
+color = Color(0.03137255, 0.03137255, 0.039215688, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=496509395]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 272.0
+mouse_filter = 2
+
+[node name="CreditsVBox" type="VBoxContainer" parent="CenterContainer" unique_id=236482207]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/CreditsVBox" unique_id=1031855884]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_phwat")
+theme_override_font_sizes/font_size = 12
+text = "Nexus"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="CenterContainer/CreditsVBox" unique_id=558101846]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_phwat")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=851145205]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 176.0
+offset_top = 232.0
+offset_right = 305.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_focus_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/font_pressed_color = Color(0.7831731, 0.78315437, 0.006471468, 1)
+theme_override_colors/font_hover_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8627451, 0.8627451, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("4_dglud")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ygnrc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_phwat")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_f5300")
+text = "[ nuevo juego ]"

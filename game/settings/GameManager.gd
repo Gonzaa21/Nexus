@@ -1,7 +1,9 @@
 extends Node
 
 signal fragment_collected(fragment_id)
+@warning_ignore("unused_signal")
 signal open_lab_door
+@warning_ignore("unused_signal")
 signal lab_door_locked
 var lab_door_is_open: bool = false
 signal omega_triggered
@@ -9,9 +11,6 @@ signal omega_triggered
 signal basement_system_changed(system_id: String, active: bool)
 
 # starting cinematic
-var next_spawn_id: String = ""
-var input_locked: bool = false
-var plaza_intro_played: bool = false
 # fragments var
 var fragments_database = {}
 var fragments_collected = []
@@ -71,6 +70,9 @@ var cooling_level: float = 0.0
 var emergency_disabled: bool = false
 var _switch_order_idx: int = -1
 var opened_doors: Dictionary = {}
+# finales
+var ending_ambient: AudioStreamPlayer
+const MENU_MUSIC := "res://assets/sound/music/Repetition Relay - background_act1.mp3"
 
 func load_database():
 	var file = FileAccess.open("res://game/fragments/fragments.json",FileAccess.READ)
@@ -261,6 +263,85 @@ func reset_basement() -> void:
 
 func is_cooling_active() -> bool:
 	return basement_done.get("cooling", false)
+
+func reset_state() -> void:
+	# general
+	lab_door_is_open = false
+	opened_doors.clear()
+	fragments_collected = []
+	load_database()
+	
+	# computadora y terminal
+	computer_has_battery = false
+	has_instructor = false
+	instructor_collected = false
+	instruction_file_used = false
+	password_hint_shown = false
+	computer_has_booted = false
+	computer_logged_in = false
+	computer_unlocked_permanent = false
+	phoenix_viewed = false
+	omega_decrypted = false
+	load_filesystem()
+	omega_acceleration_triggered = false
+	degradation_speed_multiplier = 0.5
+	degradation_elapsed = 0.0
+	if glitch_timer and is_instance_valid(glitch_timer):
+		glitch_timer.stop()
+	
+	# inventario y laboratorio
+	current_inventory_icon = null
+	current_item_id = ""
+	key_code = []
+	
+	# niveles
+	level2_unlocked = false
+	generator_pieces = { "A": false, "B": false, "C": false }
+	items_collected = { "A": false, "B": false, "C": false }
+	lab_door_powered = false
+	generator_repaired = false
+	chain_auth = { "terminal_1": false, "terminal_2": false, "terminal_3": false }
+	terminal_lock_until.clear()
+	photo_lots = []
+	reset_basement()
+	
+	# audio
+	stop_ending_ambient(1.5)
+	if generator_tween and generator_tween.is_valid():
+		generator_tween.kill()
+	if generator_player:
+		generator_player.stop()
+		generator_player.volume_db = GEN_DB_SILENT
+	generator_in_workshop = true
+	change_music(MENU_MUSIC)
+
+func continue_ambient(source: AudioStreamPlayer) -> void:
+	if source == null or source.stream == null or not source.playing:
+		return
+	var stream := source.stream
+	if "loop" in stream:
+		stream.loop = true
+	
+	if ending_ambient == null or not is_instance_valid(ending_ambient):
+		ending_ambient = AudioStreamPlayer.new()
+		add_child(ending_ambient)
+		ending_ambient.finished.connect(ending_ambient.play)
+	
+	ending_ambient.stream = stream
+	ending_ambient.bus = source.bus
+	ending_ambient.volume_db = source.volume_db
+	var pos := source.get_playback_position()
+	source.stop()
+	ending_ambient.play(pos)
+
+func stop_ending_ambient(duration: float = 1.5) -> void:
+	if ending_ambient == null or not is_instance_valid(ending_ambient):
+		return
+	var p := ending_ambient
+	ending_ambient = null
+	var tw := create_tween()
+	tw.tween_property(p, "volume_db", -80.0, duration)
+	tw.tween_callback(p.queue_free)
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
