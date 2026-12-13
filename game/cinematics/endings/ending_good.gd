@@ -64,6 +64,7 @@ var _beat_timer := 0.0
 func _ready() -> void:
 	layer = 50
 	Global.input_locked = true
+	Global.pause_allowed = false
 	_build_ui()
 	
 	var g := get_node_or_null("GlitchSfx") as AudioStreamPlayer
@@ -277,7 +278,7 @@ func _crt_param(param: String, value: float) -> void:
 
 func _play_sequence() -> void:
 	# 1) Negro y silencio, luego el monitor se enciende
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(4.0).timeout
 	await _power_on()
 	_start_loop("HumSfx")
 	
@@ -373,7 +374,7 @@ func _run_map() -> void:
 	var out := create_tween()
 	out.tween_property(_map, "modulate:a", 0.0, 1.5)
 	await out.finished
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(7.0).timeout
 
 func _drop_city(i: int) -> void:
 	_sfx("StutterSfx")

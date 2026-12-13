@@ -37,6 +37,8 @@ var _default_bg_position: Vector2 = Vector2.ZERO
 var _default_bg_rotation: float = 0.0
 var _default_margin_position: Vector2 = Vector2.ZERO
 var _default_container_min_size: Vector2 = Vector2.ZERO
+var _default_title_visible: bool = true
+var _default_metadata_visible: bool = true
 
 func _ready():
 	panel.visible = false
@@ -48,6 +50,10 @@ func _ready():
 	if lots_label:
 		lots_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		lots_label.visible = false
+	if title_label:
+		_default_title_visible = title_label.visible
+	if metadata_label:
+		_default_metadata_visible = metadata_label.visible
 	_cache_default_layout()
 
 func _cache_default_layout() -> void:
@@ -74,7 +80,7 @@ func _restore_default_layout() -> void:
 		content_container.custom_minimum_size = _default_container_min_size
 
 func show_fragment(fragment_id: String, is_diary: bool = false, apply_doc_transform: bool = true):
-	var fragment_data = GameManager.fragments_database[fragment_id]
+	var fragment_data = GameManager.fragments_database.get(fragment_id)
 	if fragment_data == null:
 		print("ERROR: Fragmento no encontrado: ", fragment_id)
 		return
@@ -97,6 +103,9 @@ func show_fragment(fragment_id: String, is_diary: bool = false, apply_doc_transf
 	else:
 		_restore_default_layout()
 	
+	title_label.visible = _default_title_visible
+	metadata_label.visible = _default_metadata_visible
+	content_label.visible = true
 	if "title" in fragment_data:
 		title_label.text = fragment_data["title"]
 	else:
@@ -215,7 +224,7 @@ func _on_close_button_pressed():
 		content_label.text = ""
 		content_label.visible = true
 	if title_label:
-		title_label.visible = true
+		title_label.visible = _default_title_visible
 	if metadata_label:
-		metadata_label.visible = true
+		metadata_label.visible = _default_metadata_visible
 	Global.input_locked = false

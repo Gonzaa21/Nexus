@@ -14,6 +14,7 @@ const MENU_MUSIC := "res://assets/sound/music/Repetition Relay - background_act1
 
 func _ready() -> void:
 	Global.input_locked = false
+	Global.pause_allowed = false
 	back_button.disabled = false
 	back_button.mouse_filter = Control.MOUSE_FILTER_STOP
 

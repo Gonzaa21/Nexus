@@ -17,6 +17,7 @@ var angle: float = 0.0
 var direction: Vector2 = Vector2.RIGHT
 
 func _ready() -> void:
+	add_to_group("resettable")
 	if not InputMap.has_action(TOGGLE_ACTION):
 		InputMap.add_action(TOGGLE_ACTION)
 		var ev := InputEventKey.new()
@@ -61,11 +62,7 @@ func _aim_vector(player: Node2D) -> Vector2:
 		var v := player.get_global_mouse_position() - player.global_position
 		return v if v.length() > MIN_MOUSE_DISTANCE else Vector2.ZERO
 	
-	var v := Vector2(
-		int(Input.is_key_pressed(KEY_RIGHT)) - int(Input.is_key_pressed(KEY_LEFT)),
-		int(Input.is_key_pressed(KEY_DOWN)) - int(Input.is_key_pressed(KEY_UP))
-	)
-	return v.normalized()
+	return Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 
 func _play(sound: AudioStream) -> void:
 	if sound == null:
@@ -97,3 +94,7 @@ func _show_hint() -> void:
 	tw.tween_interval(4.0)
 	tw.tween_property(l, "modulate:a", 0.0, 1.0)
 	tw.tween_callback(layer.queue_free)
+
+func reset_state() -> void:
+	is_on = true
+	has_flashlight = false

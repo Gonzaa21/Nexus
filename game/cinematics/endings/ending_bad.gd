@@ -15,6 +15,7 @@ const GHOST_IDLE: Anomaly = preload("res://game/global_anomalies/ghost/anomaly_g
 
 func _ready() -> void:
 	Global.input_locked = true
+	Global.pause_allowed = false
 	static_rect.hide()
 	black.hide()
 	cinematic.suspense_offset_db = -20.0

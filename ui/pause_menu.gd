@@ -26,14 +26,15 @@ const KEY_UNDERLINE_THICKNESS := 1
 const SLIDER_WIDTH := 60
 const SLIDER_LABEL_WIDTH := 56
 
-# Nombres lindos para las acciones de tu Input Map.
-# Las acciones que no estén acá se muestran con su nombre ("move_up" -> "Move Up").
 const ACTION_LABELS := {
 	"ui_cancel": "Pausa",
 	"interact": "Interactuar",
 	"run": "Correr",
 	# Agregá las tuyas, por ejemplo:
-	# "move_up": "Mover arriba",
+	"move_up": "Mover arriba",
+	"move_down": "Mover abajo",
+	"move_left": "Mover izquierda",
+	"move_right": "Mover derecha"
 }
 
 # Acciones que NO querés mostrar en la lista
@@ -73,6 +74,7 @@ var ui_font_size: int
 
 
 func _ready() -> void:
+	add_to_group("resettable")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 100
 	visible = false
@@ -122,6 +124,8 @@ func _notification(what: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):
 		return
+	if not Global.pause_allowed or Global.input_locked:
+		return
 	if is_open:
 		get_viewport().set_input_as_handled()
 		if settings_panel.visible:
@@ -134,7 +138,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _can_open() -> bool:
-	if Global.input_locked:
+	if not Global.pause_allowed or Global.input_locked:
 		return false
 	var scene := get_tree().current_scene
 	if scene == null or scene.scene_file_path in BLOCKED_SCENES:
@@ -519,3 +523,7 @@ func _event_to_text(e: InputEvent) -> String:
 	else:
 		text = e.as_text()
 	return text.replace("Escape", "Esc")
+
+func reset_state() -> void:
+	if is_open: close()
+	get_tree().paused = false

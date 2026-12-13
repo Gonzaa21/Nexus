@@ -1,6 +1,6 @@
 extends Node2D
 
-const GOOD_END_SCENE := "res://game/endings/ending_good.tscn"
+const GOOD_END_SCENE := "res://game/cinematics/endings/ending_good.tscn"
 
 var _finished: bool = false
 
