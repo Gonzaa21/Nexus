@@ -15,5 +15,4 @@ func _on_body_entered(body):
 		call_deferred("_change_scene")
 
 func _change_scene():
-	print("Regresando...")
 	TransitionEffect.fade_to_scene(level1_scene)

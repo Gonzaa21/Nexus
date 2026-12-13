@@ -84,33 +84,27 @@ func start_forest(scene: Node, anomaly_spawner: AnomalySpawner):
 
 func generate_level():
 	current_level += 1
-	print("=== NIVEL ", current_level, " ===")
 	spawner.save_original_state()
 	
 	has_anomaly = randf() > 0.5
 	if has_anomaly:
 		current_anomaly = anomaly_pool.pick_random()
 		spawner.apply_anomaly(current_anomaly)
-		print("anomalia: ", current_anomaly.resource_path)
-	else: print("nada")
 
 func validate_choice(portal_crossed: EntrySide):
 	var back = (portal_crossed == current_entry_side)
 	var target_marker = "LevelExit" if portal_crossed == EntrySide.LEFT else "LevelEntrance"
 	var correct = (back == has_anomaly)
-	print("current entry side: ", current_entry_side)
 	current_entry_side = EntrySide.RIGHT if portal_crossed == EntrySide.LEFT else EntrySide.LEFT
 	player_crossed_portal.emit()
 	
 	if correct:
-		print("crack")
 		levels_completed += 1
 		if levels_completed >= TOTAL_LEVELS:
 			exit_forest()
 		else:
 			next_level(target_marker)
 	else:
-		print("bobi")
 		reset_progress(target_marker)
 
 func play_echo():
@@ -159,7 +153,6 @@ func reset_state() -> void:
 	current_entry_side = EntrySide.LEFT
 
 func exit_forest():
-	print("saliste pa")
 	GameManager.change_music("res://assets/sound/music/River's Bend - background_act3.mp3")
 	TransitionEffect.fade_to_scene("res://game/tilemaps/map3/level_3.tscn")
 	_stop_ambient_cycle()

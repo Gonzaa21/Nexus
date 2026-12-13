@@ -77,7 +77,6 @@ const MENU_MUSIC := "res://assets/sound/music/Repetition Relay - background_act1
 func load_database():
 	var file = FileAccess.open("res://game/fragments/fragments.json",FileAccess.READ)
 	if file == null:
-		print("ERROR: No se pudo abrir fragments.json")
 		return
 	
 	var content = file.get_as_text()
@@ -114,14 +113,8 @@ func load_filesystem():
 			var special = filesystem_data.get("special_files", {})
 			phoenix_viewed = special.get("phoenix_viewed", false)
 			omega_decrypted = special.get("omega_decrypted", false)
-			
-			print("Filesystem cargado correctamente")
-		else:
-			print("ERROR: No se pudo parsear filesystem.json")
 		
 		file.close()
-	else:
-		print("ERROR: No se pudo abrir filesystem.json")
 
 func mark_phoenix_viewed():
 	phoenix_viewed = true
@@ -129,7 +122,6 @@ func mark_phoenix_viewed():
 	if filesystem_data["directories"].has(phoenix_dir):
 		var files = filesystem_data["directories"][phoenix_dir]["files"]
 		files.erase("4271PRTO_INT-85U37_PHNX.txt")
-	print("Protocolo Phoenix eliminado permanentemente")
 
 func trigger_omega_acceleration(multiplier: float = 3.0) -> void:
 	if omega_acceleration_triggered: return
@@ -183,7 +175,6 @@ func unlock_level2():
 	if level2_unlocked:
 		return
 	level2_unlocked = true
-	print("desbloqueado bosuqe")
 	unlock_echo()
 
 func unlock_echo():
@@ -349,7 +340,6 @@ func _ready():
 	load_filesystem()
 	background_music()
 	unlock_audio()
-	print("Fragmentos cargados: ", fragments_database.size())
 	
 	generator_player = AudioStreamPlayer.new()
 	add_child(generator_player)

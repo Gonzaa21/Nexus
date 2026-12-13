@@ -82,7 +82,6 @@ func _restore_default_layout() -> void:
 func show_fragment(fragment_id: String, is_diary: bool = false, apply_doc_transform: bool = true):
 	var fragment_data = GameManager.fragments_database.get(fragment_id)
 	if fragment_data == null:
-		print("ERROR: Fragmento no encontrado: ", fragment_id)
 		return
 	
 	if is_diary:
@@ -178,7 +177,6 @@ func _on_photo_gui_input(event: InputEvent) -> void:
 func show_file(fragment_id: String, custom_texture: Texture2D = null):
 	var fragment_data = GameManager.fragments_database.get(fragment_id)
 	if fragment_data == null:
-		print("ERROR: Fragmento de archivo no encontrado: ", fragment_id)
 		return
 	
 	_restore_default_layout()

@@ -45,8 +45,6 @@ func interact():
 				show_boot_sequence()
 		ComputerState.UNLOCKED, ComputerState.DEGRADING:
 			show_terminal()
-		ComputerState.DESTROYED:
-			show_destroyed_screen()
 
 func install_module():
 	current_state = ComputerState.LOCKED
@@ -62,7 +60,6 @@ func install_module():
 	GameManager.degradation_elapsed = 0.0
 
 	show_boot_sequence()
-	print("Módulo instalado, degradación iniciada")
 
 func show_error_screen():
 	var error_screen = get_tree().current_scene.get_node("ComputerErrorScreen")
@@ -83,8 +80,6 @@ func _force_shutdown():
 	shutdown_sfx.bus = "SFX"
 	shutdown_sfx.play()
 
-func show_destroyed_screen():
-	print("La PC está destruida, no se puede usar")
 
 func show_boot_sequence():
 	if GameManager.computer_has_booted:

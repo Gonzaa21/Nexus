@@ -82,7 +82,6 @@ var _walkers: Array[Dictionary] = []
 			_refresh_clock()
 
 func _ready() -> void:
-	print("[StartingCinematic] _ready -> current_scene: ", get_tree().current_scene)
 	layer = 100
 	_ensure_fade_overlay()
 	_fade_overlay.color.a = 1.0
@@ -137,8 +136,6 @@ func _set_phase(phase: String) -> void:
 	figures.visible = (phase == "day" or phase == "night")
 	if phase == "day":
 		_fade_in_screen(FADE_IN_DURATION)
-	if DEBUG:
-		print("[Cinemática] fase = ", phase, "  caminantes = ", _walkers.size())
 
 func _drop_script_tracks() -> void:
 	var a := anim.get_animation("intro")

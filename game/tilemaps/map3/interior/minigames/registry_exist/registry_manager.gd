@@ -132,8 +132,6 @@ func validate_registry() -> bool:
 			return false
 		elif count < TARGET_DIGIT_COUNT:
 			push_warning("Validación: El dígito " + str(cod) + " aparece " + str(count) + " veces (el objetivo de variedad ideal es " + str(TARGET_DIGIT_COUNT) + ")")
-	
-	print("RegistryManager: Validación exitosa")
 	return true
 
 func _build_pool() -> void:

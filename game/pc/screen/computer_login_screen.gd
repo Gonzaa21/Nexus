@@ -38,7 +38,6 @@ func validate_password(input_text: String):
 		emit_signal("login_successful")
 		panel.visible = false
 		Global.input_locked = false
-		print("Login exitoso!")
 	else:
 		error_label.visible = true
 		if not GameManager.password_hint_shown:

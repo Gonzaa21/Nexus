@@ -41,4 +41,3 @@ func _open_radio_tuner():
 	if player:
 		player.set_process_input(false)
 	label.visible = false
-	print("Abriendo radio...")

@@ -119,7 +119,6 @@ func _on_play_pressed():
 	play_button.text = "REPRODUCIENDO..."
 	if morse_port_active:
 		MorseManager.play_current_message()
-		print("Reproduciendo morse...")
 	elif correct_port_selected:
 		if not GameManager.generator_repaired: return
 		if not (GameManager.chain_auth["terminal_1"] and GameManager.chain_auth["terminal_2"]): return

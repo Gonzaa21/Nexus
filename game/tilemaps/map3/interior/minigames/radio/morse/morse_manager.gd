@@ -31,7 +31,6 @@ const MORSE_CODE = {
 
 func _ready() -> void:
 	load_messages()
-	print("MorseManager: Cargados ", messages_database.size(), " mensajes")
 	_setup_audio()
 	generate_new_message()
 
@@ -88,19 +87,16 @@ func generate_new_message():
 func get_current_key_code() -> Array:
 	if current_message.is_empty():
 		return []
-	print("Key Code:", current_message["key_code"])
 	return current_message["key_code"]
 	
 func get_current_location() -> String:
 	if current_message.is_empty():
 		return ""
-	print("Location ID:", current_message["location_id"])
 	return current_message["location_id"]
 
 func play_current_message() -> void:
 	if current_message.is_empty(): return
 	var text = current_message["text"]
-	print(text)
 	var morse = to_morse(text)
 	morse_sequence = morse_to_sequence(morse)
 	sequence_index = 0
@@ -131,7 +127,6 @@ func morse_to_sequence(morse_string: String) -> Array:
 func _play_next_symbol():
 	if sequence_index >= morse_sequence.size():
 		transmission_finished.emit()
-		print("MorseManager: Transmisión completa")
 		return
 	
 	var symbol = morse_sequence[sequence_index]

@@ -19,7 +19,6 @@ func _on_body_exited(body):
 
 func try_enter_level2():
 	if not GameManager.level2_unlocked:
-		print("bosque de Datos está bloqueado")
 		return
 	
 	is_transitioning = true
@@ -27,5 +26,4 @@ func try_enter_level2():
 	call_deferred("_change_scene")
 
 func _change_scene():
-	print("Entrando al Bosque de Datos...")
 	TransitionEffect.fade_to_scene(level2_scene)

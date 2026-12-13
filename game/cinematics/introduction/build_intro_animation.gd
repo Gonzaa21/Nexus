@@ -71,7 +71,6 @@ func _run() -> void:
 		lib.remove_animation("intro")
 	lib.add_animation("intro", a)
 	EditorInterface.save_scene()
-	print("Animación 'intro' generada con %d pistas y escena guardada." % a.get_track_count())
 
 
 func _value(a: Animation, path: String, keys: Array, discrete: bool = false) -> void:

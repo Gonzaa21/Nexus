@@ -30,7 +30,6 @@ func typewriter_audio():
 
 func show_fragment(fragment_id: String):
 	if not fragment_id in GameManager.fragments_database:
-		print("ERROR: Fragmento no encontrado:", fragment_id)
 		return
 	
 	var fragment_data = GameManager.fragments_database[fragment_id]

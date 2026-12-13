@@ -28,12 +28,6 @@ func _ready() -> void:
 	back_button.pressed.connect(_on_back_button_pressed)
 	_play_fade_in()
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		print("clic en: ", get_viewport().gui_get_hovered_control(),
-			" | paused=", get_tree().paused,
-			" | mouse_mode=", Input.mouse_mode)
-
 func _play_fade_in() -> void:
 	var tween := create_tween()
 	tween.tween_property(title_label, "modulate:a", 1.0, step_duration)

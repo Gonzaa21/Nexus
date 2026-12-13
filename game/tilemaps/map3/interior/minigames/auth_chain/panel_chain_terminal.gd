@@ -53,10 +53,8 @@ func open_panel():
 func _on_confirm_pressed():
 	var digits_int = []
 	digits_int.append(int(digit_1.text))
-	print(correct_digits)
 	if digit_index.size() > 1:
 		digits_int.append(int(digit_2.text))
-	print(digits_int)
 	if correct_digits == digits_int:
 		failed_attempts = 0
 		GameManager.chain_auth[terminal_id] = true

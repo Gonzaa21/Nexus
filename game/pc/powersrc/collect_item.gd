@@ -34,7 +34,6 @@ func _on_omega_triggered() -> void:
 	visible = true
 	set_process(true)
 	set_deferred("monitoring", true)
-	print("Instructor activado | visible=", visible, " | pos=", global_position, " | textura=", sprite.texture)
 
 func _process(_delta):
 	if player_nearby and Input.is_action_just_pressed("interact"):

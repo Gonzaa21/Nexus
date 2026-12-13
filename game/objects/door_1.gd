@@ -114,7 +114,6 @@ func _consume_key() -> void:
 			inventory.remove_item()
 
 func _show_feedback(text: String) -> void:
-	print(text)
 	if feedback_label == null:
 		return
 	_feedback_token += 1
