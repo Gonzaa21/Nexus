@@ -146,8 +146,12 @@ func _apply_spawn_entity(anom: Anomaly) -> void:
 		call_deferred("_spawn_ghost_at", anom, point)
 
 func _spawn_ghost_at(anom: Anomaly, point: Marker2D) -> void:
+	if not is_instance_valid(point):
+		return
 	var ghost = anom.entity_scene.instantiate()
 	ghost.behavior = anom.ghost_behavior
+	if ghost.has_signal("player_caught"):
+		ghost.player_caught.connect(ForestManager.on_player_caught)
 	point.get_parent().add_child(ghost)
 	ghost.global_position = point.global_position
 	spawned_entities.append(ghost)

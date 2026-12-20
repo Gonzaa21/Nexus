@@ -6,5 +6,6 @@
 script = ExtResource("1_rer82")
 mode = 3
 detection_radius = 50.0
+chase_speed = 60.0
 chase_duration = 3.0
 metadata/_custom_type_script = "uid://ctkyf20e6aiqk"

@@ -9,12 +9,15 @@ const TOGGLE_ACTION := "flashlight"
 const TURN_SPEED := 14.0
 const MIN_MOUSE_DISTANCE := 6.0
 const FONT := preload("res://assets/fonts/Silkscreen-Regular.ttf")
+const BEAM_RANGE := 90.0
+const BEAM_HALF_ANGLE_DEG := 22.0
 
 var aim_mode: AimMode = AimMode.MOUSE
 var has_flashlight: bool = false
 var is_on: bool = true
 var angle: float = 0.0
 var direction: Vector2 = Vector2.RIGHT
+var _flickering := false
 
 func _ready() -> void:
 	add_to_group("resettable")
@@ -26,6 +29,21 @@ func _ready() -> void:
 
 func active() -> bool:
 	return has_flashlight and is_on
+
+func beam_factor(origin: Vector2, target: Vector2) -> float:
+	if not active():
+		return 0.0
+	var to_target := target - origin
+	var dist := to_target.length()
+	if dist > BEAM_RANGE:
+		return 0.0
+	var half := deg_to_rad(BEAM_HALF_ANGLE_DEG)
+	var ang := absf(angle_difference(angle, to_target.angle()))
+	if ang > half:
+		return 0.0
+	var side := 1.0 - smoothstep(half * 0.65, half, ang)
+	var depth := 1.0 - smoothstep(BEAM_RANGE * 0.65, BEAM_RANGE, dist)
+	return side * depth
 
 func acquire(sound: AudioStream = null) -> void:
 	if has_flashlight:
@@ -42,6 +60,19 @@ func set_on(value: bool) -> void:
 	is_on = value
 	toggled.emit(is_on)
 
+func flicker(duration: float = 0.7) -> void:
+	if _flickering or not active():
+		return
+	_flickering = true
+	var t := 0.0
+	while t < duration:
+		set_on(not is_on)
+		var step := randf_range(0.04, 0.12)
+		await get_tree().create_timer(step).timeout
+		t += step
+	set_on(true)
+	_flickering = false
+
 func _process(delta: float) -> void:
 	if not has_flashlight or Global.input_locked:
 		return
@@ -49,7 +80,7 @@ func _process(delta: float) -> void:
 	if player == null:
 		return
 	
-	if Input.is_action_just_pressed(TOGGLE_ACTION):
+	if Input.is_action_just_pressed(TOGGLE_ACTION) and not _flickering:
 		set_on(not is_on)
 	
 	var aim := _aim_vector(player)
@@ -98,3 +129,4 @@ func _show_hint() -> void:
 func reset_state() -> void:
 	is_on = true
 	has_flashlight = false
+	_flickering = false

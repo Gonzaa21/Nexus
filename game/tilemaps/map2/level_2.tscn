@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dck3k86gujnd1" path="res://game/settings/filter/filter.tscn" id="1_jjuub"]
 [ext_resource type="PackedScene" uid="uid://cbw482er8qe61" path="res://game/player/limits/limits.tscn" id="2_4vws6"]
 [ext_resource type="PackedScene" uid="uid://cruxte650capa" path="res://game/player/player.tscn" id="2_gxqjn"]
+[ext_resource type="PackedScene" uid="uid://b3xst03ftir7h" path="res://game/fragments/popups/fragment_popup_notes.tscn" id="3_8ii8u"]
 [ext_resource type="PackedScene" uid="uid://ckmtpqg3562w8" path="res://game/player/limits/limits_forest.tscn" id="3_ekqkl"]
 [ext_resource type="PackedScene" uid="uid://dttmmraqxs5l6" path="res://game/tilemaps/map2/tilemap2.tscn" id="3_gxqjn"]
 [ext_resource type="Script" uid="uid://c51r4xuds2qxo" path="res://game/tilemaps/map2/anomalies/forest/object_pool.gd" id="6_jpsdn"]
@@ -12,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ccs8v86bfl0wo" path="res://game/tilemaps/map2/anomalies/ghost_spawn_points.tscn" id="7_r1ydk"]
 [ext_resource type="Script" uid="uid://b7mgxbqiicu1" path="res://game/tilemaps/map2/anomalies/forest/anomaly_spawner.gd" id="8_b0st8"]
 [ext_resource type="PackedScene" uid="uid://b3dq8a057eb2x" path="res://game/tilemaps/map2/anomalies/forest/anomaly_portals/portal_right.tscn" id="9_bw38y"]
+[ext_resource type="PackedScene" uid="uid://dp0ntid76fn7s" path="res://game/fragments/fragment.tscn" id="9_wd7tw"]
 [ext_resource type="PackedScene" uid="uid://cp5kvneoy3jlg" path="res://game/tilemaps/map2/anomalies/forest/anomaly_portals/portal_left.tscn" id="10_r1ydk"]
 
 [node name="Level2" type="Node2D" unique_id=1235652045]
@@ -21,6 +23,9 @@ script = ExtResource("1_a5w5y")
 base_brightness = 0.2
 base_outer_darkness = 0.8
 
+[node name="FragmentPopupNotes" parent="." unique_id=155521319 instance=ExtResource("3_8ii8u")]
+layer = 3
+
 [node name="Limits" parent="." unique_id=356794169 instance=ExtResource("2_4vws6")]
 visible = false
 
@@ -29,8 +34,13 @@ visible = false
 [node name="Tilemap" parent="." unique_id=1369873902 instance=ExtResource("3_gxqjn")]
 
 [node name="FlashlightPickup" parent="." unique_id=1284614043 instance=ExtResource("6_koplc")]
-position = Vector2(359, 131)
+position = Vector2(152, 208)
 pickup_sound = ExtResource("7_nukpm")
+
+[node name="Fragment" parent="." unique_id=696808208 instance=ExtResource("9_wd7tw")]
+position = Vector2(360, 136)
+fragment_id = "escuadron"
+popup_style = 3
 
 [node name="Player" parent="." unique_id=1379478734 instance=ExtResource("2_gxqjn")]
 position = Vector2(24, 168)

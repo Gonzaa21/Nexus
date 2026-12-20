@@ -7,4 +7,5 @@ script = ExtResource("1_yplx8")
 mode = 1
 run_distance = 80.0
 detection_radius = 50.0
+trigger = 1
 metadata/_custom_type_script = "uid://ctkyf20e6aiqk"

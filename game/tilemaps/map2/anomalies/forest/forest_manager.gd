@@ -23,9 +23,47 @@ var ambient_sounds: Array[AudioStream] = []
 const AMBIENT_MIN_WAIT := 18.0
 const AMBIENT_MAX_WAIT := 30.0
 
+var current_anomalies: Array[Anomaly] = []
+const ANOMALY_CHANCE := 0.75
+const MAX_CLEAN_STREAK := 1
+
+var _clean_streak := 0
+var _caught := false
+
+const CAUGHT_SFX := [
+	"res://assets/sound/horror/jumpscare1.mp3",
+	"res://assets/sound/horror/jumpscare2.mp3",
+	"res://assets/sound/horror/jumpscare3.mp3",
+	"res://assets/sound/horror/jumpscare4.mp3",
+]
+
+const CONFLICTS := [
+	[Anomaly.Effect.INVISIBLE, Anomaly.Effect.SCALE],
+	[Anomaly.Effect.INVISIBLE, Anomaly.Effect.COLOR],
+	[Anomaly.Effect.INVISIBLE, Anomaly.Effect.EYES],
+]
+
+const RECENT_ANOMALY_HISTORY := 1
+const BLOCK_RECENT_EFFECTS := true
+
+var _recent_anomalies: Array[Anomaly] = []
+var _recent_effects: Array[int] = []
+
+const FAKE_FLICKER_CHANCE := 0.5
+const FAKE_FLICKER_MIN := 6.0
+const FAKE_FLICKER_MAX := 20.0
+
+var _fake_timer: Timer
+
 func _ready() -> void:
 	_setup_ambient()
 	_setup_anomalies()
+	_fake_timer = Timer.new()
+	_fake_timer.one_shot = true
+	add_child(_fake_timer)
+	_fake_timer.timeout.connect(func() -> void:
+		Flashlight.flicker(randf_range(0.4, 0.9))
+	)
 
 func _setup_ambient() -> void:
 	var paths = [
@@ -71,12 +109,17 @@ func _play_random_ambient() -> void:
 func _stop_ambient_cycle() -> void:
 	ambient_timer.stop()
 	ambient_player.stop()
+	_fake_timer.stop()
 
 func start_forest(scene: Node, anomaly_spawner: AnomalySpawner):
 	current_scene = scene
 	spawner = anomaly_spawner
+	_clean_streak = 0
+	_caught = false
 	current_level = 0
 	levels_completed = 0
+	_recent_anomalies.clear()
+	_recent_effects.clear()
 	current_entry_side = EntrySide.LEFT
 	_start_ambient_cycle()
 	GameManager.change_music("res://assets/sound/music/Triptych III  Desolation - Bosque.mp3")
@@ -86,10 +129,29 @@ func generate_level():
 	current_level += 1
 	spawner.save_original_state()
 	
-	has_anomaly = randf() > 0.5
+	has_anomaly = randf() < ANOMALY_CHANCE or _clean_streak >= MAX_CLEAN_STREAK
+	_clean_streak = 0 if has_anomaly else _clean_streak + 1
+	
+	current_anomalies.clear()
+	current_anomaly = null
 	if has_anomaly:
-		current_anomaly = anomaly_pool.pick_random()
-		spawner.apply_anomaly(current_anomaly)
+		current_anomalies = _pick_anomalies(_anomaly_count())
+		for a in current_anomalies:
+			spawner.apply_anomaly(a)
+		if not current_anomalies.is_empty():
+			current_anomaly = current_anomalies[0]
+		if has_anomaly and not current_anomalies.is_empty():
+			_record_recent_anomalies(current_anomalies)
+	
+	#if OS.is_debug_build():
+		#print("Nivel %d | completados=%d | anomalías=%s" % [
+			#current_level, levels_completed,
+			#current_anomalies.map(func(a): return a.resource_path.get_file())
+		#])
+	
+	_fake_timer.stop()
+	if has_anomaly and randf() < FAKE_FLICKER_CHANCE:
+		_fake_timer.start(randf_range(FAKE_FLICKER_MIN, FAKE_FLICKER_MAX))
 
 func validate_choice(portal_crossed: EntrySide):
 	var back = (portal_crossed == current_entry_side)
@@ -106,6 +168,96 @@ func validate_choice(portal_crossed: EntrySide):
 			next_level(target_marker)
 	else:
 		reset_progress(target_marker)
+
+func _anomaly_count() -> int:
+	if levels_completed >= 4: return 3
+	if levels_completed >= 2: return 2
+	return 1
+
+func _conflicts_with_picked(effect: int, used: Dictionary) -> bool:
+	for pair in CONFLICTS:
+		if effect == pair[0] and used.has(pair[1]):
+			return true
+		if effect == pair[1] and used.has(pair[0]):
+			return true
+	return false
+	
+func _record_recent_anomalies(picked: Array[Anomaly]) -> void:
+	for a in picked:
+		_recent_anomalies.append(a)
+		if BLOCK_RECENT_EFFECTS:
+			_recent_effects.append(a.effect)
+	
+	var max_items := RECENT_ANOMALY_HISTORY * 3
+	while _recent_anomalies.size() > max_items:
+		_recent_anomalies.pop_front()
+	while _recent_effects.size() > max_items:
+		_recent_effects.pop_front()
+
+func _pick_anomalies(count: int) -> Array[Anomaly]:
+	var pool: Array = anomaly_pool.duplicate()
+	pool.shuffle()
+	var picked: Array[Anomaly] = []
+	var used := {}
+	for a in pool:
+		if picked.size() >= count:
+			break
+		if used.has(a.effect) or _conflicts_with_picked(a.effect, used):
+			continue
+		if a in _recent_anomalies:
+			continue
+		if BLOCK_RECENT_EFFECTS and a.effect in _recent_effects:
+			continue
+		used[a.effect] = true
+		picked.append(a)
+	if picked.size() < count:
+		for a in pool:
+			if picked.size() >= count:
+				break
+			if a in picked:
+				continue
+			if used.has(a.effect) or _conflicts_with_picked(a.effect, used):
+				continue
+			used[a.effect] = true
+			picked.append(a)
+	return picked
+
+func on_player_caught() -> void:
+	if _caught or spawner == null:
+		return
+	_caught = true
+	Global.input_locked = true
+	
+	var sfx := AudioStreamPlayer.new()
+	sfx.stream = load(CAUGHT_SFX.pick_random())
+	sfx.bus = "SFX"
+	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
+	
+	var layer := CanvasLayer.new()
+	layer.layer = 90
+	add_child(layer)
+	var rect := ColorRect.new()
+	rect.color = Color.WHITE
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(rect)
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	
+	var tw := create_tween()
+	tw.tween_interval(0.08)
+	tw.tween_property(rect, "color", Color.BLACK, 0.15)
+	tw.tween_interval(0.5)
+	tw.tween_callback(func() -> void:
+		current_entry_side = EntrySide.LEFT
+		reset_progress("LevelEntrance")
+	)
+	tw.tween_property(rect, "color:a", 0.0, 0.6)
+	tw.tween_callback(func() -> void:
+		layer.queue_free()
+		_caught = false
+		Global.input_locked = false
+	)
 
 func play_echo():
 	if unlock_echo_sound:
@@ -144,13 +296,18 @@ func reset_progress(target_marker: String = "LevelEntrance"):
 
 func reset_state() -> void:
 	_stop_ambient_cycle()
+	current_anomalies.clear()
 	spawner = null
 	current_scene = null
 	current_level = 0
 	levels_completed = 0
+	_clean_streak = 0
+	_caught = false
 	has_anomaly = false
 	current_anomaly = null
 	current_entry_side = EntrySide.LEFT
+	_recent_anomalies.clear()
+	_recent_effects.clear()
 
 func exit_forest():
 	GameManager.change_music("res://assets/sound/music/River's Bend - background_act3.mp3")

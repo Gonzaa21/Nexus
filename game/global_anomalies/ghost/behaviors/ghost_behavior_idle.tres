@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_3skvc")
 detection_radius = 50.0
+trigger = 2
 metadata/_custom_type_script = "uid://ctkyf20e6aiqk"

@@ -20,3 +20,17 @@ enum Mode {
 
 @export var chase_speed: float = 100.0
 @export var chase_duration: float = 4.0 
+
+@export var warning_time: float = 0.8
+
+enum Trigger { PROXIMITY, TIMER, BEHIND }
+
+@export var trigger: Trigger = Trigger.PROXIMITY
+
+@export_group("Disparadores retardados")
+@export var timer_min: float = 2.0
+@export var timer_max: float = 5.0
+@export var behind_walk_distance: float = 50.0
+@export var flicker_chance: float = 0.3
+@export var spawn_min_distance: float = 70.0
+@export var spawn_max_distance: float = 150.0
